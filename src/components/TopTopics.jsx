@@ -1,39 +1,99 @@
+import { useState } from "react";
 import { topTopics } from "../data";
+import ArticleTiles from "./ArticleTiles";
 import PublisherBadge from "./PublisherBadge";
 
+const RANK_PERCENT = 5;
+const RANK_TILES = 100 / RANK_PERCENT;
+const storiesRead = 85;
+
+function Ranking() {
+  return (
+    <>
+      <h3 className="claim">You’re in the <b>top {RANK_PERCENT}%</b> of business readers</h3>
+      <div className="rank" aria-hidden="true">
+        {Array.from({ length: RANK_TILES }, (_, i) => <i key={i} style={{ "--i": i }} />)}
+      </div>
+      <div className="rank-key"><span>Each tile is {RANK_PERCENT}% of readers</span><b>You</b></div>
+    </>
+  );
+}
+
+function LeadTopic({ topic, children, explanation }) {
+  return (
+    <section className="card lead">
+      <div>
+        <div className="topic-label">{topic.label}</div>
+        {children}
+      </div>
+      <div>
+        <h3 className="briefing-title">Here’s what to know in {topic.label.toLowerCase()} today</h3>
+        {topic.briefing.map((a, i) => (
+          <a key={a.url} className="briefing" href={a.url} target="_blank" rel="noreferrer">
+            <span className="briefing-num"><span>{i + 1}</span></span>
+            <span className="briefing-text">
+              <span>{a.title}</span>
+              <PublisherBadge publisher={a.publisher} />
+            </span>
+            <span className="arrow">→</span>
+          </a>
+        ))}
+      </div>
+      {explanation}
+    </section>
+  );
+}
+
+function SmallTopic({ topic }) {
+  return (
+    <section className="card small-topic">
+      <div className="topic-label">{topic.label}</div>
+      <div className="topic-count">{topic.stories} stories in 4 weeks</div>
+      <ArticleTiles articles={topic.articles} layout="two" />
+    </section>
+  );
+}
+
 export default function TopTopics() {
+  const [explaining, setExplaining] = useState(false);
+  const [rankHidden, setRankHidden] = useState(false);
+  const [lessBusiness, setLessBusiness] = useState(false);
+  const { business, money, sports } = topTopics;
+
+  const explanation = explaining && (
+    <div className="explain" id="why-business">
+      <div><b>What we counted</b>You opened {business.stories} business stories in the last 4 weeks, out of {storiesRead} in total.</div>
+      <div><b>Who we compared</b>Other MSN News readers over the same 4 weeks.</div>
+      <div><b>What we didn’t use</b>The political leaning of what you read, or anything outside News.</div>
+      <div className="explain-actions">
+        <button className="outline-btn" onClick={() => { setLessBusiness(true); setExplaining(false); }}>Show less business</button>
+        <button className="outline-btn" onClick={() => setRankHidden(!rankHidden)}>{rankHidden ? "Show my ranking" : "Hide my ranking"}</button>
+        <span>Sample data for this prototype</span>
+      </div>
+    </div>
+  );
+
   return (
     <div>
-      <div style={s.label}>Your Top Topics</div>
+      <h2 className="section-title">Your top topics</h2>
       <div className="topics-grid">
-        {topTopics.map(t => (
-          <div key={t.id} style={s.card}>
-            <div style={s.cardTop}>
-              <div style={s.topicLabel}>{t.label}</div>
-            </div>
-            <a href={t.article.url} target="_blank" rel="noreferrer" className="topic-preview" style={s.articlePreview}>
-              <img className="topic-img" src={t.article.image} alt="" style={s.articleImg} />
-              <div style={s.articleBody}>
-                <PublisherBadge publisher={t.article.publisher} />
-                <div style={s.articleTitle}>{t.article.title}</div>
-              </div>
-            </a>
-          </div>
-        ))}
+        {lessBusiness ? (
+          <LeadTopic key="money" topic={money}>
+            <h3 className="claim">You’ll see less business from now on</h3>
+            <p className="lead-note">Money moved up to take its place.</p>
+            <button className="soft-btn" autoFocus onClick={() => setLessBusiness(false)}>Undo</button>
+          </LeadTopic>
+        ) : (
+          <LeadTopic key="business" topic={business} explanation={explanation}>
+            {rankHidden ? <h3 className="claim">Business is one of your top topics</h3> : <Ranking />}
+            <button className="soft-btn" aria-expanded={explaining} aria-controls="why-business" onClick={() => setExplaining(!explaining)}>
+              {explaining ? "Hide explanation" : "Why am I seeing this?"}
+            </button>
+          </LeadTopic>
+        )}
+        {lessBusiness ? <SmallTopic key="small-business" topic={business} /> : <SmallTopic key="small-money" topic={money} />}
+        <SmallTopic topic={sports} />
       </div>
     </div>
   );
 }
-
-const s = {
-  label: { fontSize: 12, color: "#696969", textTransform: "uppercase", letterSpacing: ".06em", marginBottom: 8 },
-  card: { background: "#fff", border: "1px solid #e8e4de", borderRadius: 14, padding: "13px 15px", display: "flex", flexDirection: "column", gap: 10 },
-  cardTop: { display: "flex", alignItems: "center", gap: 10 },
-  topicLabel: { fontSize: 14, fontWeight: 600, color: "#1a1a1a" },
-  icon: { width: 34, height: 34, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, flexShrink: 0 },
-  articlePreview: { display: "flex", gap: 9, background: "#f8f5f1", borderRadius: 10, padding: 9, textDecoration: "none", border: "1px solid #ede9e3" },
-  articleImg: { borderRadius: 8, objectFit: "cover", flexShrink: 0 },
-  articleBody: { flex: 1, minWidth: 0 },
-  articleTitle: { fontSize: 12.5, color: "#333", lineHeight: 1.4, marginBottom: 4 },
-  articleLink: { fontSize: 11, color: "#0067b8", display: "flex", alignItems: "center", gap: 3 },
-};

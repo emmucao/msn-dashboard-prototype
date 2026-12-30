@@ -1,72 +1,65 @@
+import { useState } from "react";
+import { CirclePlus, Search, Library, NotebookText, ShoppingBag, Newspaper, Ellipsis, FolderPlus, PanelLeft, Settings, Grip } from "lucide-react";
 import { user } from "../data";
-import { LayoutDashboard, Rss, Search, Bookmark, Bell, DollarSign, Clock, Home, FolderOpen } from "lucide-react";
 
 const navItems = [
-  { icon: LayoutDashboard, label: "Dashboard", id: "dashboard" },
-  { icon: Rss, label: "My Feed", id: "feed" },
-  { icon: Search, label: "Discover", id: "discover" },
-  { icon: Bookmark, label: "Saved", id: "saved" },
-  { icon: Bell, label: "Alerts", id: "alerts" },
-];
-
-const topicItems = [
-  { icon: DollarSign, label: "Finance", id: "finance" },
-  { icon: Clock, label: "Sports", id: "sports" },
-  { icon: Home, label: "Politics", id: "politics" },
-  { icon: FolderOpen, label: "Collections", id: "collections" },
+  { icon: CirclePlus, label: "New" },
+  { icon: Search, label: "Search" },
+  { icon: Library, label: "Library" },
+  { icon: NotebookText, label: "Notebooks" },
+  { icon: ShoppingBag, label: "Shopping" },
+  { icon: Newspaper, label: "News" },
+  { icon: Ellipsis, label: "More" },
 ];
 
 const recent = ["Fed Rate Decision Analysis", "Creative Sleep-Friendly Nighttime…", "Arctic Ice Record Low 2024"];
 
-export default function Sidebar({ active, setActive, open }) {
+export default function Sidebar({ page, onOpen, open, onClose }) {
+  const [collapsed, setCollapsed] = useState(false);
+
   const renderItem = (item) => {
     const Icon = item.icon;
     return (
-      <div key={item.id} style={{ ...s.navItem, ...(active === item.id ? s.activeItem : {}) }} onClick={() => setActive(item.id)}>
-        <Icon size={15} strokeWidth={1.6} style={{ opacity: 0.7, flexShrink: 0 }} />
-        {item.label}
-      </div>
+      <button key={item.label} className="nav-item" aria-current={page === item.label ? "page" : undefined} title={collapsed ? item.label : undefined} onClick={() => onOpen(item.label)}>
+        <Icon size={18} strokeWidth={1.7} />
+        <span className="nav-label">{item.label}</span>
+      </button>
     );
   };
 
   return (
-    <aside className={`sidebar${open ? " open" : ""}`} style={s.sidebar}>
-      <div style={s.logo}>MSN News</div>
+    <aside className={`sidebar${open ? " open" : ""}${collapsed ? " collapsed" : ""}`}>
+      <div className="sidebar-top">
+        <span className="sidebar-name">Copilot</span>
+        <button className="icon-btn apps-btn" aria-label="Apps" onClick={() => onOpen("Apps")}><Grip size={18} strokeWidth={1.7} /></button>
+        <button className="icon-btn collapse-btn" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}>
+          <PanelLeft size={18} strokeWidth={1.7} />
+        </button>
+        <button className="icon-btn close-btn" aria-label="Close menu" onClick={onClose}>
+          <PanelLeft size={18} strokeWidth={1.7} />
+        </button>
+      </div>
 
-      {navItems.map(renderItem)}
+      <nav aria-label="Copilot">{navItems.map(renderItem)}</nav>
 
-      <hr style={s.divider} />
-      <div style={s.section}>Topics</div>
+      <div className="sidebar-more">
+        <div className="sidebar-section">Projects</div>
+        {renderItem({ icon: FolderPlus, label: "Add project here" })}
 
-      {topicItems.map(renderItem)}
+        <div className="sidebar-section">Recent</div>
+        {recent.map(r => (
+          <button key={r} className="nav-item recent" aria-current={page === r ? "page" : undefined} onClick={() => onOpen(r)}>{r}</button>
+        ))}
+      </div>
 
-      <hr style={s.divider} />
-      <div style={s.section}>Recent</div>
-      {recent.map((r, i) => (
-        <div key={i} style={s.recentItem}>{r}</div>
-      ))}
-
-      <div style={s.footer}>
-        <div style={s.avatar} aria-hidden="true">{user.initials}</div>
-        <div style={{ minWidth: 0 }}>
-          <div style={s.userName}>{user.name}</div>
-          <div style={s.userStatus}>Signed in</div>
-        </div>
+      <div className="profile">
+        <span className="avatar" aria-hidden="true"><span>{user.initials}</span></span>
+        <span className="profile-text">
+          <span className="profile-name">{user.name}</span>
+          <span className="profile-status">Signed in</span>
+        </span>
+        <button className="icon-btn" aria-label="Settings" onClick={() => onOpen("Settings")}><Settings size={17} strokeWidth={1.7} /></button>
       </div>
     </aside>
   );
 }
-
-const s = {
-  sidebar: { background: "#ede9e3", borderRight: "1px solid #e0dbd3", display: "flex", flexDirection: "column", padding: "16px 0", overflowY: "auto" },
-  logo: { fontSize: 17, fontWeight: 600, color: "#1a1a1a", padding: "4px 20px 18px", letterSpacing: "-0.3px" },
-  navItem: { display: "flex", alignItems: "center", gap: 10, padding: "8px 20px", cursor: "pointer", color: "#555", fontSize: 14, transition: "background .12s" },
-  activeItem: { background: "#ddd8d0", color: "#000", fontWeight: 500 },
-  divider: { border: "none", borderTop: "1px solid #d8d3cc", margin: "8px 0" },
-  section: { fontSize: 11, color: "#666", textTransform: "uppercase", letterSpacing: ".07em", padding: "5px 20px 2px" },
-  recentItem: { padding: "6px 20px", flexShrink: 0, fontSize: 13, color: "#5f5f5f", cursor: "pointer", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" },
-  footer: { marginTop: "auto", display: "flex", alignItems: "center", gap: 10, padding: "14px 20px 4px", borderTop: "1px solid #d8d3cc" },
-  avatar: { width: 32, height: 32, borderRadius: "50%", background: "#1a1a1a", color: "#fff", fontSize: 12, fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
-  userName: { fontSize: 14, fontWeight: 500, color: "#1a1a1a" },
-  userStatus: { fontSize: 12, color: "#666", marginTop: 1 },
-};
