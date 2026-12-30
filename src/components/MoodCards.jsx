@@ -34,7 +34,7 @@ export default function MoodCards() {
   };
 
   return (
-    <div style={s.outer}>
+    <div className="mood-cards" style={s.outer}>
       {CARDS.map(({ key, label, desc }) => (
         <div
           key={key}
@@ -57,17 +57,13 @@ const s = {
     border: "1px solid #e8e4de",
     borderRadius: 14,
     padding: "12px",
-    display: "flex",
-    flexDirection: "column",
     gap: 8,
-    flex: 1,
   },
   inner: {
     borderRadius: 10,
     padding: "11px 13px",
     cursor: "pointer",
     transition: "background 0.15s",
-    flex: 1,
   },
   label: { fontSize: 14, fontWeight: 600, color: "#1a1a1a" },
   desc: { fontSize: 11.5, color: "#666", marginTop: 2 },
