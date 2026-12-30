@@ -146,7 +146,7 @@ a { color: inherit; text-decoration: none; }
 .rank-key { display: flex; justify-content: space-between; font-size: 12px; color: var(--gray); margin-top: 6px; }
 .rank-key b { font-weight: 600; color: #1f55d6; }
 .briefing-title { font-size: 14.5px; font-weight: 600; padding-bottom: 4px; }
-.briefing { display: flex; align-items: center; gap: 13px; padding: 9px 0; border-top: 1px solid #eef0e8; font-size: 14px; line-height: 1.35; }
+.briefing { display: flex; align-items: center; gap: 13px; padding: 7px 0; border-top: 1px solid #eef0e8; font-size: 14px; line-height: 1.35; }
 .briefing-title + .briefing { border-top: 0; }
 .briefing-num { width: 26px; height: 29px; flex-shrink: 0; display: grid; place-items: center; border-radius: 8px; background: #e6ebfd; color: #1c45b8; font-size: 13px; font-weight: 600; transform: skewX(-14deg); transition: background .2s, color .2s; }
 .briefing-num span { transform: skewX(14deg); }
@@ -215,10 +215,22 @@ a { color: inherit; text-decoration: none; }
 @keyframes pop { from { transform: scale(.6); } }
 @keyframes roll { 40% { transform: translateY(-10px) rotate(200deg); } 100% { transform: rotate(360deg); } }
 
+/* Room for the longest title at each width, so switching articles never changes the card height */
+@media (max-width: 1400px) {
+  .two .tile-story-in { --lines: 4; }
+}
+
 @media (max-width: 1240px) {
   .preferences span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .search-wrap { width: 170px; }
-  .two .tile-story-in { --lines: 4; }
+}
+
+@media (max-width: 1160px) {
+  .two .tile-story-in { --lines: 5; }
+}
+
+@media (min-width: 1024px) and (max-width: 1100px) {
+  .welcome .tile-story-in { --lines: 3; }
 }
 
 @media (max-width: 1023px) {
@@ -262,6 +274,10 @@ a { color: inherit; text-decoration: none; }
   .two .tile-story-in { --lines: 4; }
   /* iOS Safari zooms the page when a focused input is smaller than 16px */
   .top-bar .text-input, .chat-bar .text-input { font-size: 16px; }
+}
+
+@media (max-width: 370px) {
+  .two .tile-story-in { --lines: 6; }
 }
 
 @media (prefers-reduced-motion: reduce) {

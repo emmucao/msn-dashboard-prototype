@@ -1,19 +1,18 @@
 export const user = { name: "Mark Johnson", initials: "MJ" };
 
-const office = "https://images.unsplash.com/photo-1606836591695-4d58a73eba1e?q=80&w=800&auto=format&fit=crop";
-const stocks = { title: "Stocks Hit Record High", publisher: "The New York Times", url: "https://www.nytimes.com/2026/04/15/business/stocks-record-iran-war.html", image: office };
-
 // `tone` is the tile color shown while an article waits behind the front one.
 // `focus` is the CSS object-position that keeps the subject in frame.
 export const welcomeArticles = [
-  { ...stocks, tone: "peach", focus: "62% 50%" },
+  { title: "Stocks Hit Record High", publisher: "The New York Times", url: "https://www.nytimes.com/2026/04/15/business/stocks-record-iran-war.html", image: "https://images.unsplash.com/photo-1606836591695-4d58a73eba1e?q=80&w=800&auto=format&fit=crop", tone: "peach", focus: "62% 50%" },
   { title: "‘King of the birds’ set to return to England’s skies", publisher: "Positive News", url: "https://www.positive.news/environment/king-of-the-birds-set-to-return-to-englands-skies/", image: "/articles/golden-eagle.webp", tone: "sky" },
   { title: "Researchers puzzle over rash of baby monkey kidnappings", publisher: "NPR", url: "https://www.npr.org/2025/05/19/nx-s1-5395983/baby-monkey-kidnappings-capuchin-howler-culture", image: "/articles/capuchin.webp", tone: "plum" },
   { title: "Giant robots battle it out in Detroit’s Robowar", publisher: "NPR", url: "https://www.npr.org/2026/03/13/nx-s1-5680260/robowar-robot-battle-detroit", image: "/articles/giant-robot.webp", tone: "blue" },
 ];
 
-const supplyChains = { title: "Global supply chains show signs of strain after tariff hike", publisher: "Reuters", url: "https://reuters.com", image: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400&q=80" };
-const fedRates = { title: "Fed holds rates steady as inflation cools to 2.4%", publisher: "Financial Times", url: "https://ft.com", image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&q=80" };
+const cargoRoutes = { title: "Shippers weigh unusual routes as high air cargo rates, ocean gridlock persist", publisher: "Reuters", url: "https://www.reuters.com/business/energy/shippers-weigh-unusual-routes-high-air-cargo-rates-ocean-gridlock-persist-2026-04-10/", image: "/articles/container-ship.webp" };
+const airlineMerger = { title: "United buying American would be unlike anything ever seen before", publisher: "CNN", url: "https://www.cnn.com/2026/04/15/business/united-american-airline-consolidation", image: "/articles/united-airlines.webp" };
+const ibovespa = { title: "Ibovespa Hits 197K Record Before Hormuz Blockade Rewrites the Script", publisher: "The Rio Times", url: "https://www.riotimesonline.com/ibovespa-197k-record-hormuz-blockade-test/" };
+const fedRates = { title: "Rate setters face ‘double danger’ from Iran war and tariffs, Fed official warns", publisher: "Financial Times", url: "https://www.ft.com/content/345e5dbc-d60a-4c78-a781-63c3b624a451", image: "/articles/federal-reserve.webp" };
 const taxRefunds = { title: "Tax season’s big refunds are smaller than expected", publisher: "NPR", url: "https://www.npr.org/2026/04/15/nx-s1-5785059/tax-refunds-less-than-expected", image: "/articles/twenty-dollar-bills.webp" };
 
 // Story counts and the reader ranking are sample data. The 85-story total matches the weekly chart in Your Stats.
@@ -21,12 +20,8 @@ export const topTopics = {
   business: {
     label: "Business",
     stories: 31,
-    articles: [{ ...supplyChains, tone: "sky" }, { ...stocks, tone: "blue", focus: "62% 50%" }],
-    briefing: [
-      supplyChains,
-      stocks,
-      { title: "Ibovespa hits record 197,324 as dollar falls to R$5.01", publisher: "The Rio Times", url: "https://www.riotimesonline.com/" },
-    ],
+    articles: [{ ...cargoRoutes, tone: "sky" }, { ...airlineMerger, tone: "blue" }],
+    briefing: [cargoRoutes, airlineMerger, ibovespa],
   },
   money: {
     label: "Money",
@@ -42,7 +37,7 @@ export const topTopics = {
     label: "Sports",
     stories: 12,
     articles: [
-      { title: "NBA playoffs: Warriors edge Celtics in overtime thriller", publisher: "ESPN", url: "https://espn.com", image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400&q=80", tone: "plum" },
+      { title: "Warriors rally over Clippers in 4th to advance in play-in", publisher: "ESPN", url: "https://www.espn.com/nba/story/_/id/48500300/warriors-rally-clippers-4th-advance-play-in", image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400&q=80", tone: "plum" },
       { title: "A last long training run before the Boston Marathon", publisher: "NPR", url: "https://www.npr.org/2026/04/15/nx-s1-5763885/a-last-long-training-run-before-the-boston-marathon", image: "/articles/boston-marathon.webp", tone: "peach" },
     ],
   },
@@ -133,7 +128,7 @@ export const mapMarkers = [
   {
     lat: -23.55, lng: -46.63, label: "São Paulo", stories: 3,
     articles: [
-      { title: "Ibovespa hits record 197,324 as dollar falls to R$5.01 — strongest real in two years", publisher: "The Rio Times", url: "https://www.riotimesonline.com/" },
+      ibovespa,
       { title: "Brazil inflation forecast rises to 4.71%, above target ceiling for first time this cycle", publisher: "The Rio Times", url: "https://www.riotimesonline.com/" },
       { title: "São Paulo prepares to host WTM Latin America 2026 with global tourism industry focus", publisher: "Travel and Tour World", url: "https://www.travelandtourworld.com/news/article/brazil-travel-outlook-as-sao-paulo-prepares-to-host-wtm-latin-america-2026-with-global-industry-focus/" },
     ]
