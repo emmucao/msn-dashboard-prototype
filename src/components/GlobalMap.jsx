@@ -48,7 +48,7 @@ export default function GlobalMap() {
   return (
     <div className="card" style={s.card}>
       <div style={s.header}>
-        <div style={s.title}>Global View</div>
+        <div className="card-title" style={s.title}>Global View</div>
         <div style={s.meta}>(+5) more regions this month</div>
       </div>
       <div className="map-wrap" style={s.mapWrap}>
@@ -94,7 +94,7 @@ export default function GlobalMap() {
             <div style={s.backdrop} onClick={() => setSelected(null)}>
               <div style={s.lightbox} onClick={e => e.stopPropagation()}>
                 <div style={s.panelHeader}>
-                  <div style={s.panelTitle}>{selected.label}</div>
+                  <div className="card-title" style={s.panelTitle}>{selected.label}</div>
                   <div style={s.panelCount}>{selected.articles.length} articles</div>
                   <button style={s.closeBtn} onClick={() => setSelected(null)}>
                     <X size={13} />
@@ -103,7 +103,7 @@ export default function GlobalMap() {
                 <div style={s.articleList}>
                   {selected.articles.map((a, i) => (
                     <a key={i} href={a.url} target="_blank" rel="noreferrer" style={s.articleItem}>
-                      <div style={s.articleTitle}>{a.title}</div>
+                      <div className="map-article" style={s.articleTitle}>{a.title}</div>
                       <div style={s.articleBottom}>
                         <PublisherBadge publisher={a.publisher} />
                         <ExternalLink size={10} color="#8a5628" />
@@ -123,7 +123,7 @@ export default function GlobalMap() {
 const s = {
   card: { padding: "14px 16px", display: "flex", flexDirection: "column" },
   header: { display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 4 },
-  title: { fontSize: 14, fontWeight: 600, color: "#2a2420" },
+  title: { marginBottom: 0 },
   meta: { fontSize: 12, color: "#4a6b4f" },
   mapWrap: { display: "flex", flexDirection: "column", gap: 6 },
   mapDesc: { fontSize: 12, color: "#6b6056" },
@@ -131,11 +131,11 @@ const s = {
   backdrop: { position: "absolute", inset: 0, background: "rgba(52,42,34,0.35)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 10 },
   lightbox: { background: "#fff", borderRadius: 12, border: "1px solid #e4e8dc", overflow: "hidden", width: "80%", maxWidth: 340, maxHeight: "75%", display: "flex", flexDirection: "column", boxShadow: "0 8px 32px rgba(74,58,40,0.18)" },
   panelHeader: { display: "flex", alignItems: "center", gap: 6, padding: "10px 12px", borderBottom: "1px solid #eef0e8", flexShrink: 0 },
-  panelTitle: { fontSize: 14, fontWeight: 600, color: "#2a2420", flex: 1 },
+  panelTitle: { flex: 1, marginBottom: 0 },
   panelCount: { fontSize: 12, color: "#8a5628" },
   closeBtn: { background: "none", border: "none", cursor: "pointer", display: "flex", alignItems: "center", color: "#6b6056", padding: 0 },
   articleList: { display: "flex", flexDirection: "column", overflowY: "auto" },
   articleItem: { display: "flex", flexDirection: "column", gap: 5, padding: "9px 12px", borderBottom: "1px solid #eef0e8", textDecoration: "none", cursor: "pointer", background: "#fff" },
-  articleTitle: { fontSize: 13, color: "#3a332e", lineHeight: 1.4 },
+  articleTitle: { color: "#3a332e" },
   articleBottom: { display: "flex", alignItems: "center", justifyContent: "space-between" },
 };

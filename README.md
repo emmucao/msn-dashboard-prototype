@@ -52,7 +52,7 @@ Follows Copilot's own sidebar (New, Search, Library, Notebooks, Shopping, News, 
 
 ## Design Philosophy
 
-The visual language pairs Microsoft Copilot's rounded card system and clean sans-serif typography with a softer palette inspired by Microsoft AI: flat sand, caramel, muted blue and terracotta fills on a white background. The Business ranking box uses blue accents. The political arc, the weekly stats bars and the Cheer Me Up and Feeling Lucky cards use soft gradients. Every design decision prioritizes clarity and trust — publisher branding is explicit, political lean is visible, and reading behavior is surfaced rather than hidden. The experience is built to feel native to the Copilot ecosystem while pushing the product forward for a new generation of news consumers.
+The visual language pairs Microsoft Copilot's rounded card system with a softer palette and type inspired by Microsoft AI. Headings, article headlines and large numbers use the Newsreader serif, while navigation, buttons and small text stay in the Figtree sans-serif. The palette uses flat sand, caramel, muted blue and terracotta fills on a white background. The Business ranking box uses blue accents. The political arc, the weekly stats bars and the Cheer Me Up and Feeling Lucky cards use soft gradients. Every design decision prioritizes clarity and trust — publisher branding is explicit, political lean is visible, and reading behavior is surfaced rather than hidden. The experience is built to feel native to the Copilot ecosystem while pushing the product forward for a new generation of news consumers.
 
 ---
 
