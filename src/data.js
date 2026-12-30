@@ -5,8 +5,8 @@ export const user = { name: "Mark Johnson", initials: "MJ" };
 export const welcomeArticles = [
   { title: "Stocks Hit Record High", publisher: "The New York Times", url: "https://www.nytimes.com/2026/04/15/business/stocks-record-iran-war.html", image: "https://images.unsplash.com/photo-1606836591695-4d58a73eba1e?q=80&w=800&auto=format&fit=crop", tone: "peach", focus: "62% 50%" },
   { title: "‘King of the birds’ set to return to England’s skies", publisher: "Positive News", url: "https://www.positive.news/environment/king-of-the-birds-set-to-return-to-englands-skies/", image: "/articles/golden-eagle.webp", tone: "sky" },
-  { title: "Researchers puzzle over rash of baby monkey kidnappings", publisher: "NPR", url: "https://www.npr.org/2025/05/19/nx-s1-5395983/baby-monkey-kidnappings-capuchin-howler-culture", image: "/articles/capuchin.webp", tone: "plum" },
-  { title: "Giant robots battle it out in Detroit’s Robowar", publisher: "NPR", url: "https://www.npr.org/2026/03/13/nx-s1-5680260/robowar-robot-battle-detroit", image: "/articles/giant-robot.webp", tone: "blue" },
+  { title: "Allbirds shares soar on a very 2026 pivot to AI", publisher: "CNN", url: "https://www.cnn.com/2026/04/15/investing/allbirds-pivot-to-ai", image: "/articles/allbirds-store.webp", tone: "plum", focus: "50% 0%" },
+  { title: "7-Eleven plans to close 645 stores in North America this year", publisher: "CBS News", url: "https://www.cbsnews.com/news/7-eleven-store-closures-fiscal-year-2026/", image: "/articles/seven-eleven-store.webp", tone: "leaf" },
 ];
 
 const cargoRoutes = { title: "Shippers weigh unusual routes as high air cargo rates, ocean gridlock persist", publisher: "Reuters", url: "https://www.reuters.com/business/energy/shippers-weigh-unusual-routes-high-air-cargo-rates-ocean-gridlock-persist-2026-04-10/", image: "/articles/container-ship.webp" };
