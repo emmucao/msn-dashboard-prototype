@@ -2,8 +2,9 @@ import { biasData } from "../data";
 
 export default function SourceBias() {
   const total = biasData.left.sources + biasData.center.sources + biasData.right.sources;
-  const leftFrac = biasData.left.sources / total;
-  const dotAngle = Math.PI - leftFrac * Math.PI;
+  // Average lean of all sources: 0 = all left, 0.5 = balanced, 1 = all right
+  const lean = (biasData.center.sources * 0.5 + biasData.right.sources) / total;
+  const dotAngle = Math.PI - lean * Math.PI;
   const dotX = 80 + 64 * Math.cos(dotAngle);
   const dotY = 82 - 64 * Math.sin(dotAngle);
 
@@ -15,7 +16,7 @@ export default function SourceBias() {
       </div>
 
       <div style={s.gaugeWrap}>
-        <svg width="160" height="90" viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg">
+        <svg width="160" height="106" viewBox="0 0 160 106" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="biasGrad" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#0a4a8a" />
@@ -36,6 +37,8 @@ export default function SourceBias() {
           <circle cx={dotX} cy={dotY} r="7" fill="white" opacity="0.5" filter="url(#glow)" />
           <circle cx={dotX} cy={dotY} r="5" fill="white" filter="url(#glow)" />
           <circle cx={dotX} cy={dotY} r="3" fill="white" />
+          <text x="16" y="102" textAnchor="middle" style={s.endLabel}>Left</text>
+          <text x="144" y="102" textAnchor="middle" style={s.endLabel}>Right</text>
         </svg>
       </div>
 
@@ -67,15 +70,16 @@ const s = {
   card: { background: "#fff", border: "1px solid #e8e4de", borderRadius: 14, padding: "13px 15px", flex: 1, display: "flex", flexDirection: "column" },
   header: { marginBottom: 8 },
   title: { fontSize: 14, fontWeight: 600, color: "#1a1a1a" },
-  subtitle: { fontSize: 11.5, color: "#aaa", marginTop: 2 },
+  subtitle: { fontSize: 11.5, color: "#707070", marginTop: 2 },
   gaugeWrap: { display: "flex", justifyContent: "center", margin: "4px 0 8px" },
+  endLabel: { fontSize: 11.5, fill: "#666" },
   rows: { display: "flex", flexDirection: "column", gap: 10 },
   row: { display: "flex", alignItems: "center", gap: 7 },
   rowDot: { width: 8, height: 8, borderRadius: "50%", flexShrink: 0 },
   rowLabel: { fontSize: 12, color: "#555", width: 36 },
   rowBar: { flex: 1, height: 4, background: "#f0ece7", borderRadius: 2, overflow: "hidden" },
   rowFill: { height: "100%", borderRadius: 2 },
-  rowVal: { fontSize: 12, color: "#888", width: 28, textAlign: "right" },
+  rowVal: { fontSize: 12, color: "#666", width: 28, textAlign: "right" },
   link: { marginTop: "auto", paddingTop: 12, fontSize: 12, color: "#555", cursor: "pointer" },
   arrow: { fontSize: 13 },
 };

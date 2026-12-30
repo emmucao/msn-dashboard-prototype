@@ -16,7 +16,7 @@ const PUBLISHER_DOMAINS = {
   "Staffing Industry":        "staffingindustry.com",
   "Travel and Tour World":    "travelandtourworld.com",
   "The Rio Times":            "riotimesonline.com",
-  "Indian Defence News":      "indiandefencenews.in",
+  "Indian Defence News":      "indiandefensenews.in",
   "Wego Travel Blog":         "wego.com",
   "MINDEF Singapore":         "mindef.gov.sg",
 };
