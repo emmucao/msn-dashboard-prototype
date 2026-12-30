@@ -25,7 +25,7 @@ MSN News reaches millions of users through Microsoft Copilot, but the existing i
 Three topic cards tailored to the user's reading history. Each card surfaces a live article preview with image, publisher badge, and headline — replacing static metrics with content that invites action.
 
 ### Top Headlines Today
-Real, timestamped articles from today's news cycle. Each headline links directly to the source article and displays the publisher name alongside a favicon via the shared `PublisherBadge` component for instant recognition.
+Real articles from major news outlets. Each headline links directly to the source article and displays the publisher name alongside a favicon via the shared `PublisherBadge` component for instant recognition.
 
 ### Welcome Card
 A hero card that greets the user by name and links to the article they left off reading, overlaid on a contextual background image. Acts as a personalized entry point back into the news feed.
@@ -49,7 +49,7 @@ Two compact cards — Cheer Me Up and Feeling Lucky — for serendipitous, non-a
 A full-width chat interface in the footer, allowing users to query the news naturally. Includes attachment, voice input, and a model selector ("Smart") — bridging passive reading with active AI-assisted exploration.
 
 ### Sidebar Navigation
-A persistent left sidebar with primary nav (Dashboard, My Feed, Discover, Saved, Alerts), topic shortcuts (Finance, Sports, Politics, Collections), a recent searches list, and a sign-in prompt in the footer.
+A persistent left sidebar with primary nav (Dashboard, My Feed, Discover, Saved, Alerts), topic shortcuts (Finance, Sports, Politics, Collections), a recent searches list, and the signed-in user in the footer. On phones it opens from a menu button.
 
 ---
 
@@ -66,14 +66,14 @@ The visual language mirrors Microsoft Copilot's warm off-white palette, rounded 
 | Framework | React 19 + Vite 8 |
 | Mapping | Leaflet / React-Leaflet |
 | Icons | Lucide React |
-| Styling | Inline React styles |
+| Styling | Inline React styles, with responsive layout in `index.css` |
 | Deployment | Vercel |
 
 ---
 
 ## Live Demo
 
-[https://msn-news-dashboard.vercel.app](https://msn-news-dashboard.vercel.app)
+[https://msn-dashboard-prototype.vercel.app](https://msn-dashboard-prototype.vercel.app)
 
 ---
 
@@ -101,13 +101,13 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
   - `main.jsx` — Entry point
   - `App.jsx` — Root layout and grid
   - `data.js` — Mock data (articles, collections, map markers, bias data)
-  - `index.css` — Global reset
+  - `index.css` — Global reset and responsive layout
   - `components/`
-    - `Sidebar.jsx` — Navigation sidebar with primary nav, topics, recents, and sign-in footer
+    - `Sidebar.jsx` — Navigation sidebar with primary nav, topics, recents, and signed-in user footer
     - `TopBar.jsx` — Search bar, settings, and notifications
     - `TopTopics.jsx` — Personalized topic cards with article previews
     - `WelcomeCard.jsx` — User welcome hero card linking to last-read article
-    - `Headlines.jsx` — Top headlines with publisher badges and timestamps
+    - `Headlines.jsx` — Top headlines with publisher badges
     - `MoodCards.jsx` — Cheer Me Up / Feeling Lucky discovery cards
     - `Collections.jsx` — Saved collections and Your Stats tab
     - `SourceBias.jsx` — Source political diversity arc visualization

@@ -1,3 +1,5 @@
+export const user = { name: "Mark Johnson", initials: "MJ" };
+
 export const topTopics = [
   {
     id: 1,

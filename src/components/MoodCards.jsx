@@ -70,5 +70,5 @@ const s = {
     flex: 1,
   },
   label: { fontSize: 14, fontWeight: 600, color: "#1a1a1a" },
-  desc: { fontSize: 11.5, color: "#aaa", marginTop: 2 },
+  desc: { fontSize: 11.5, color: "#666", marginTop: 2 },
 };
