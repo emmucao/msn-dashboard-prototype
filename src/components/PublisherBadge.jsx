@@ -48,6 +48,6 @@ export default function PublisherBadge({ publisher }) {
 }
 
 const s = {
-  badge: { display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12, fontWeight: 600, color: "#1a1a1a", background: "#eef1e7", padding: "2px 7px", borderRadius: 6 },
+  badge: { display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12, fontWeight: 600, color: "#2a2420", background: "#f0eadf", padding: "2px 7px", borderRadius: 6 },
   favicon: { width: 12, height: 12, objectFit: "contain", flexShrink: 0 },
 };

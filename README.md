@@ -52,7 +52,7 @@ Follows Copilot's own sidebar (New, Search, Library, Notebooks, Shopping, News, 
 
 ## Design Philosophy
 
-The visual language mirrors Microsoft Copilot's light palette, rounded card system, and clean sans-serif typography. Every design decision prioritizes clarity and trust — publisher branding is explicit, political lean is visible, and reading behavior is surfaced rather than hidden. The experience is built to feel native to the Copilot ecosystem while pushing the product forward for a new generation of news consumers.
+The visual language pairs Microsoft Copilot's rounded card system and clean sans-serif typography with a softer palette inspired by Microsoft AI: warm off-white and sand neutrals, muted blue, gold and terracotta accents, and gentle gradients with fine grain. Every design decision prioritizes clarity and trust — publisher branding is explicit, political lean is visible, and reading behavior is surfaced rather than hidden. The experience is built to feel native to the Copilot ecosystem while pushing the product forward for a new generation of news consumers.
 
 ---
 
@@ -121,6 +121,7 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
     - `GlobalMap.jsx` — Interactive world news map with article panel
     - `ChatBar.jsx` — News chat footer
     - `PublisherBadge.jsx` — Shared favicon + publisher name badge used across cards
+    - `Grain.jsx` — Shared grain and mottling texture for SVG shapes
 
 ---
 

@@ -26,7 +26,7 @@ export default function YourStats() {
           const Icon = stat.icon;
           return (
             <div key={stat.label} className="stat-box">
-              <div className="stat-icon"><Icon size={14} color="#2456d6" /></div>
+              <div className="stat-icon"><Icon size={14} /></div>
               <div>
                 <div className="stat-label">{stat.label}</div>
                 <div className="stat-val">{stat.value}</div>

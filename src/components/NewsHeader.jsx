@@ -17,7 +17,7 @@ export default function NewsHeader({ tab, onTab, menuOpen, onOpenMenu, onOpen })
         ))}
       </div>
       <label className="search-wrap">
-        <Search size={14} color="#616161" strokeWidth={2} />
+        <Search size={14} color="#6b6056" strokeWidth={2} />
         <input className="text-input" aria-label="Search news" placeholder="Search news…" value={query} onChange={e => setQuery(e.target.value)} />
       </label>
       <button className="preferences" onClick={() => onOpen("Preferences")}>

@@ -3,11 +3,12 @@ import { Info } from "lucide-react";
 import { sourceGroups, articlesReadTotal, outletCount, averageLean, readingPeriod } from "../data";
 import { PublisherIcon } from "./PublisherBadge";
 import SourceBreakdown, { SplitBar } from "./SourceBreakdown";
+import Grain from "./Grain";
 
 const ARC = { cx: 130, cy: 122, r: 104, width: 20 };
 const ARC_PATH = `M${ARC.cx - ARC.r} ${ARC.cy} A${ARC.r} ${ARC.r} 0 0 1 ${ARC.cx + ARC.r} ${ARC.cy}`;
 // Colors at even steps along the arc, from the left end to the right end
-const ARC_COLORS = ["#2f63ea", "#5f8ff2", "#9dbbf3", "#c3c7ce", "#f4ab9f", "#ee7566", "#e5483d"];
+const ARC_COLORS = ["#5b7f9a", "#7f9eb5", "#aabcc8", "#cfc6b5", "#e2b9a5", "#cf8c73", "#b8694f"];
 const MAX_ICONS = 3;
 
 // Where a lean from -1 to 1 falls on the arc
@@ -26,7 +27,7 @@ function describe(lean) {
 
 const summary = describe(averageLean);
 const marker = arcPoint(averageLean);
-const markerColor = Math.abs(averageLean) < 0.1 ? "#8a8f98" : ARC_COLORS[averageLean < 0 ? 0 : ARC_COLORS.length - 1];
+const markerColor = Math.abs(averageLean) < 0.1 ? "#8f8576" : ARC_COLORS[averageLean < 0 ? 0 : ARC_COLORS.length - 1];
 
 // A group made up entirely of one in-between rating is worth pointing out
 const milderGroups = sourceGroups.filter(g =>
@@ -45,15 +46,17 @@ function Arc() {
               ))}
             </linearGradient>
             <filter id="bias-sheen" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" /></filter>
+            <Grain id="bias-grain" mottle={0.25} grain={0.45} />
             <mask id="bias-mask"><path d={ARC_PATH} fill="none" stroke="#fff" strokeWidth={ARC.width} strokeLinecap="round" /></mask>
           </defs>
           <path d={ARC_PATH} fill="none" stroke="url(#bias-gradient)" strokeWidth={ARC.width} strokeLinecap="round" />
           <g mask="url(#bias-mask)">
+            <rect width="260" height="140" filter="url(#bias-grain)" />
             <path className="bias-sheen" d={ARC_PATH} pathLength="100" fill="none" stroke="#fff" strokeWidth={ARC.width} strokeLinecap="round" filter="url(#bias-sheen)" />
           </g>
           <g transform={`translate(${marker.x} ${marker.y})`}>
             <g className="bias-marker">
-              <circle r="14" fill="#fff" />
+              <circle r="14" fill="#fffefb" />
               <circle r="8.5" fill={markerColor} />
             </g>
           </g>
