@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import PublisherBadge from "./PublisherBadge";
 import { useSeen } from "../useSeen";
 import { useIdleHint } from "../idleHints";
+import { useAutoRotate } from "../useAutoRotate";
 
 const SKEW = Math.tan((14 * Math.PI) / 180);
 const HOVER_DELAY = 90;
@@ -30,6 +31,13 @@ const LAYOUTS = {
       { x: 76, y: 32, s: 0.74, dx: 7, dy: 4 },
     ],
   },
+};
+
+// Moves and zooms a photo inside its tile. `x` and `y` are percent of the tile's width and height.
+// The shift happens in the tile's skewed space, so x makes up for the lean.
+const frameStyle = ([x, y, zoom], tile) => {
+  const dy = (y / 100) * tile.h;
+  return { translate: `${(x / 100) * tile.w + SKEW * dy}cqw ${dy}cqw`, scale: String(zoom) };
 };
 
 const swapsOn = (el) => el.getAnimations().filter(a => a.id === "swap");
@@ -61,11 +69,13 @@ function orbit(from, to, grow, size) {
   };
 }
 
-export default function ArticleTiles({ articles, layout }) {
+// With `autoRotate`, the articles take turns in front on their own, and the card has no idle bounce.
+export default function ArticleTiles({ articles, layout, autoRotate = false }) {
   const { height, tile, slots } = LAYOUTS[layout];
   // order[slot] is the article sitting in that slot
   const [order, setOrder] = useState(() => articles.map((_, i) => i));
   const [areaRef, seen] = useSeen();
+  const [turnedItself, setTurnedItself] = useState(autoRotate);
   const tiles = useRef([]);
   const before = useRef(null);
   const hover = useRef({ timer: 0, slot: -1, restingSlot: -1, x: NaN, y: NaN, type: "mouse" });
@@ -82,10 +92,9 @@ export default function ArticleTiles({ articles, layout }) {
       const frames = HINT_STEPS.map(([offset, t]) => ({ offset, translate: at(t).translate, scale: at(t).scale, easing: "ease-in-out" }));
       el.animate(frames, { id: "hint", duration: HINT_MS, delay: i * HINT_STAGGER });
     });
-  });
+  }, !autoRotate);
 
-  const bringForward = (article, fromSlot = -1) => {
-    endHints();
+  const swapIn = (article, fromSlot = -1) => {
     before.current = tiles.current.map(readPose);
     // Animations started here have ids; the CSS ones don't
     tiles.current.forEach(el => el.getAnimations().filter(a => a.id).forEach(a => a.cancel()));
@@ -96,6 +105,18 @@ export default function ArticleTiles({ articles, layout }) {
       [next[0], next[slot]] = [next[slot], next[0]];
       return next;
     });
+  };
+
+  const holdRotation = useAutoRotate(areaRef, autoRotate, () => {
+    setTurnedItself(true);
+    swapIn((order[0] + 1) % articles.length);
+  });
+
+  const bringForward = (article, fromSlot = -1) => {
+    endHints();
+    holdRotation();
+    setTurnedItself(false);
+    swapIn(article, fromSlot);
   };
 
   useLayoutEffect(() => {
@@ -161,7 +182,8 @@ export default function ArticleTiles({ articles, layout }) {
   };
 
   return (
-    <div className={`article-tiles ${layout}`}>
+    // Screen readers hear manual turns only, so the live region turns on once someone engages
+    <div className={`article-tiles ${layout}`} onFocus={() => setTurnedItself(false)} onPointerDown={() => setTurnedItself(false)}>
       <div
         ref={areaRef}
         className={`tile-area${seen ? " seen" : ""}`}
@@ -187,14 +209,15 @@ export default function ArticleTiles({ articles, layout }) {
                   "--dx": `${dx / s}px`, "--dy": `${dy / s}px`, "--i": slot,
                 }}
               >
-                <img src={a.image} alt="" draggable="false" style={{ objectPosition: a.focus }} />
+                <img src={a.image} alt="" draggable="false" className={a.frames ? "framed" : undefined}
+                  style={a.frames ? frameStyle(a.frames[slot], tile) : { objectPosition: a.focus }} />
               </button>
             );
           })}
         </div>
       </div>
 
-      <a className="tile-story" href={front.url} target="_blank" rel="noreferrer" title={front.title} aria-live="polite">
+      <a className="tile-story" href={front.url} target="_blank" rel="noreferrer" title={front.title} aria-live={turnedItself ? "off" : "polite"}>
         <span key={front.url} className="tile-story-in">
           <span className="tile-title">{front.title}</span>
           <span className="tile-meta">

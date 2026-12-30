@@ -5,15 +5,17 @@ import TopTopics from "./components/TopTopics";
 import WelcomeCard from "./components/WelcomeCard";
 import Headlines from "./components/Headlines";
 import MoodCards from "./components/MoodCards";
-import Collections from "./components/Collections";
-import YourStats from "./components/YourStats";
+import LibraryCard from "./components/LibraryCard";
 import SourceBias from "./components/SourceBias";
 import GlobalMap from "./components/GlobalMap";
 import ChatBar from "./components/ChatBar";
 import NotBuilt from "./components/NotBuilt";
+import TodayView from "./components/TodayView";
+import SavedView from "./components/SavedView";
 
 export default function App() {
   const [page, setPage] = useState("News");
+  const [tab, setTab] = useState("For you");
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -38,32 +40,28 @@ export default function App() {
         <NotBuilt page={page} onBack={() => openPage("News")} menuOpen={menuOpen} onOpenMenu={openMenu} />
       ) : (
         <main className="main">
-          <NewsHeader menuOpen={menuOpen} onOpenMenu={openMenu} onOpen={openPage} />
+          <NewsHeader tab={tab} onTab={setTab} menuOpen={menuOpen} onOpenMenu={openMenu} onOpen={openPage} />
 
           <div className="content">
-            <h1 className="page-title">Let’s catch up on the news</h1>
+            {tab === "Today" ? <TodayView /> : tab === "Saved" ? <SavedView /> : (
+              <>
+                <div className="reading-row">
+                  <WelcomeCard />
+                  <LibraryCard />
+                  <SourceBias />
+                </div>
 
-            {/* Row 1 — how you read: welcome | your stats | source bias */}
-            <div className="reading-row">
-              <WelcomeCard />
-              <YourStats />
-              <SourceBias />
-            </div>
+                <TopTopics />
 
-            {/* Row 2 — topics */}
-            <TopTopics />
-
-            {/* Row 3 — headlines + mood | collections | global map */}
-            <div className="bottom-row">
-              <div className="headlines-col">
-                <Headlines />
-                <MoodCards />
-              </div>
-              <Collections />
-              <div className="map-col">
-                <GlobalMap />
-              </div>
-            </div>
+                <div className="bottom-row">
+                  <Headlines />
+                  <MoodCards />
+                  <div className="map-col">
+                    <GlobalMap />
+                  </div>
+                </div>
+              </>
+            )}
           </div>
 
           <ChatBar />

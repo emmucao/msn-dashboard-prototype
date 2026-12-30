@@ -1,20 +1,35 @@
 import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
-import { sourceGroups, articlesReadTotal } from "../data";
+import { sourceGroups, articlesReadTotal, outletCount, readingPeriod } from "../data";
 import PublisherBadge from "./PublisherBadge";
 
-const outletCount = sourceGroups.reduce((n, g) => n + g.outlets.length, 0);
 const maxArticles = Math.max(...sourceGroups.flatMap(g => g.outlets.map(o => o.articles)));
 
-export default function SourceBreakdown({ onClose }) {
+// Each group's share of the articles read. The groups beside it give the same numbers in text.
+export function SplitBar({ active }) {
+  return (
+    <div className={`split-bar${active ? " picking" : ""}`} aria-hidden="true">
+      {sourceGroups.map(g => (
+        <i key={g.id} className={`lean-${g.id}${active === g.id ? " on" : ""}`} style={{ flexGrow: g.articles }} />
+      ))}
+    </div>
+  );
+}
+
+export default function SourceBreakdown({ group, onClose }) {
   const dialog = useRef(null);
 
   // The native modal dialog keeps focus inside, closes on Escape, and returns focus to the opener.
   useEffect(() => {
     const el = dialog.current;
     el.showModal();
+    const picked = group && el.querySelector(`#breakdown-${group}`);
+    if (picked) {
+      picked.focus({ preventScroll: true });
+      picked.scrollIntoView({ block: "start" });
+    }
     return () => el.close();
-  }, []);
+  }, [group]);
 
   return (
     <dialog
@@ -24,35 +39,43 @@ export default function SourceBreakdown({ onClose }) {
       onClose={onClose}
       onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}
     >
-      <div style={s.panel}>
-        <div style={s.header}>
+      <div className="breakdown-panel">
+        <div className="breakdown-head">
           <div>
-            <h2 id="breakdown-title" style={s.title}>Your sources by political leaning</h2>
-            <div style={s.subtitle}>{articlesReadTotal} articles read from {outletCount} outlets</div>
+            <h2 id="breakdown-title">Your sources by political leaning</h2>
+            <div className="bias-sub">{articlesReadTotal} articles from {outletCount} outlets in the {readingPeriod}</div>
           </div>
-          <button style={s.closeBtn} aria-label="Close" onClick={() => dialog.current.close()}>
+          <button className="breakdown-close" aria-label="Close" onClick={() => dialog.current.close()}>
             <X size={16} />
           </button>
         </div>
 
+        <SplitBar active={group} />
+
         <div className="breakdown-groups">
           {sourceGroups.map(g => (
-            <section key={g.label} aria-labelledby={`breakdown-${g.label}`}>
-              <div style={s.groupHeader}>
-                <div style={{ ...s.groupDot, background: g.color }} />
-                <h3 id={`breakdown-${g.label}`} style={s.groupLabel}>{g.label}</h3>
-                <div style={s.groupTotal}>{g.articles}</div>
+            <section
+              key={g.id}
+              id={`breakdown-${g.id}`}
+              className={`breakdown-group lean-${g.id}${group === g.id ? " on" : ""}`}
+              aria-labelledby={`breakdown-${g.id}-title`}
+              tabIndex={group === g.id ? -1 : undefined}
+            >
+              <div className="breakdown-group-head">
+                <i className="lean-key" />
+                <h3 id={`breakdown-${g.id}-title`}>{g.label}</h3>
+                <span className="breakdown-total">{g.articles}</span>
               </div>
-              <ul style={s.list}>
+              <ul>
                 {g.outlets.map(o => (
-                  <li key={o.name} style={s.outlet}>
-                    <div style={s.outletTop}>
+                  <li key={o.name}>
+                    <div className="breakdown-outlet">
                       <PublisherBadge publisher={o.name} />
-                      <span style={s.rating}>{o.rating}</span>
-                      <span style={s.count}>{o.articles}</span>
+                      <span className="breakdown-rating">{o.rating}</span>
+                      <span className="breakdown-count">{o.articles}</span>
                     </div>
-                    <div style={s.track}>
-                      <div style={{ ...s.fill, width: `${(o.articles / maxArticles) * 100}%`, background: g.color }} />
+                    <div className="breakdown-track">
+                      <div style={{ width: `${(o.articles / maxArticles) * 100}%` }} />
                     </div>
                   </li>
                 ))}
@@ -61,33 +84,12 @@ export default function SourceBreakdown({ onClose }) {
           ))}
         </div>
 
-        <p style={s.note}>
+        <p className="breakdown-note">
           Leanings are{" "}
-          <a href="https://www.allsides.com/media-bias/ratings" target="_blank" rel="noreferrer" style={s.noteLink}>AllSides Media Bias Ratings</a>
-          , December 2026. Left includes Lean Left, and Right includes Lean Right.
+          <a href="https://www.allsides.com/media-bias/ratings" target="_blank" rel="noreferrer">AllSides Media Bias Ratings</a>
+          . Left includes Lean Left, and Right includes Lean Right. In your average, those two count half as much.
         </p>
       </div>
     </dialog>
   );
 }
-
-const s = {
-  panel: { padding: "0 20px 18px" },
-  header: { position: "sticky", top: 0, zIndex: 1, background: "#fff", display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, padding: "16px 0 12px", borderBottom: "1px solid #eef0e8" },
-  title: { fontSize: 16, fontWeight: 600, color: "#1a1a1a" },
-  subtitle: { fontSize: 12.5, color: "#666", marginTop: 3 },
-  closeBtn: { width: 32, height: 32, borderRadius: "50%", background: "#f6f8f1", border: "1px solid #ddd", color: "#555", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
-  groupHeader: { display: "flex", alignItems: "center", gap: 7, paddingBottom: 6 },
-  groupDot: { width: 8, height: 8, borderRadius: "50%", flexShrink: 0 },
-  groupLabel: { fontSize: 14, fontWeight: 600, color: "#1a1a1a", flex: 1 },
-  groupTotal: { fontSize: 19, fontWeight: 600, color: "#1a1a1a", letterSpacing: "-0.4px" },
-  list: { listStyle: "none" },
-  outlet: { padding: "9px 0", borderTop: "1px solid #eef0e8" },
-  outletTop: { display: "flex", alignItems: "center", gap: 8, marginBottom: 7 },
-  rating: { fontSize: 12, color: "#707070", marginLeft: "auto", whiteSpace: "nowrap" },
-  count: { fontSize: 13, fontWeight: 500, color: "#1a1a1a", width: 20, textAlign: "right" },
-  track: { height: 4, background: "#eef1e7", borderRadius: 2, overflow: "hidden" },
-  fill: { height: "100%", borderRadius: 2 },
-  note: { fontSize: 12, color: "#666", lineHeight: 1.5, borderTop: "1px solid #eef0e8", paddingTop: 12, marginTop: 6 },
-  noteLink: { color: "#1f55d6" },
-};

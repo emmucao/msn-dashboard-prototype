@@ -2,11 +2,14 @@ export const user = { name: "Mark Johnson", initials: "MJ" };
 
 // `tone` is the tile color shown while an article waits behind the front one.
 // `focus` is the CSS object-position that keeps the subject in frame.
+// `frames` does the same for a wide subject like a logo, with one [x, y, zoom] per tile position
+// (front, left, top right, bottom right). x and y are percent of the tile's width and height.
+// A framed photo needs an aspect ratio of about 90:52.
 export const welcomeArticles = [
   { title: "Stocks Hit Record High", publisher: "The New York Times", url: "https://www.nytimes.com/2026/04/15/business/stocks-record-iran-war.html", image: "https://images.unsplash.com/photo-1606836591695-4d58a73eba1e?q=80&w=800&auto=format&fit=crop", tone: "peach", focus: "62% 50%" },
   { title: "‘King of the birds’ set to return to England’s skies", publisher: "Positive News", url: "https://www.positive.news/environment/king-of-the-birds-set-to-return-to-englands-skies/", image: "/articles/golden-eagle.webp", tone: "sky" },
-  { title: "Researchers puzzle over rash of baby monkey kidnappings", publisher: "NPR", url: "https://www.npr.org/2025/05/19/nx-s1-5395983/baby-monkey-kidnappings-capuchin-howler-culture", image: "/articles/capuchin.webp", tone: "plum" },
-  { title: "Giant robots battle it out in Detroit’s Robowar", publisher: "NPR", url: "https://www.npr.org/2026/03/13/nx-s1-5680260/robowar-robot-battle-detroit", image: "/articles/giant-robot.webp", tone: "blue" },
+  { title: "Allbirds shares soar on a very 2026 pivot to AI", publisher: "CNN", url: "https://www.cnn.com/2026/04/15/investing/allbirds-pivot-to-ai", image: "/articles/allbirds-store.webp", tone: "plum", frames: [[3, 21, 1.37], [-11, 0, 1], [15, 13, 1.22], [10, 18, 1.33]] },
+  { title: "7-Eleven plans to close 645 stores in North America this year", publisher: "CBS News", url: "https://www.cbsnews.com/news/7-eleven-store-closures-fiscal-year-2026/", image: "/articles/seven-eleven-store.webp", tone: "leaf" },
 ];
 
 const cargoRoutes = { title: "Shippers weigh unusual routes as high air cargo rates, ocean gridlock persist", publisher: "Reuters", url: "https://www.reuters.com/business/energy/shippers-weigh-unusual-routes-high-air-cargo-rates-ocean-gridlock-persist-2026-04-10/", image: "/articles/container-ship.webp" };
@@ -59,11 +62,17 @@ export const collections = [
   { id: 6, name: "Health & Medicine", topic: "Science", count: 7, date: "Mar 31, 2026" },
 ];
 
-// Sample reading history: articles read per outlet. Ratings are AllSides Media Bias Ratings,
-// checked December 2026 at allsides.com/media-bias/ratings. `lean` places a group on the arc.
-export const sourceGroups = [
+// Sample reading history: articles read per outlet over `readingPeriod`, a span that fits the
+// 85 articles in four weeks shown in Your Stats. Ratings are AllSides Media Bias Ratings,
+// checked December 2026 at allsides.com/media-bias/ratings.
+export const readingPeriod = "last 3 months";
+
+// How far each rating pulls the average toward the left (-1) or right (1) end of the arc.
+export const ratingWeights = { "Left": -1, "Lean Left": -0.5, "Center": 0, "Lean Right": 0.5, "Right": 1 };
+
+const readingHistory = [
   {
-    label: "Left", lean: 0, color: "#0a4a8a",
+    label: "Left", id: "left",
     outlets: [
       { name: "The New York Times", articles: 37, rating: "Lean Left" },
       { name: "NPR", articles: 32, rating: "Lean Left" },
@@ -74,7 +83,7 @@ export const sourceGroups = [
     ],
   },
   {
-    label: "Center", lean: 0.5, color: "#888888",
+    label: "Center", id: "center",
     outlets: [
       { name: "Reuters", articles: 29, rating: "Center" },
       { name: "BBC News", articles: 22, rating: "Center" },
@@ -83,16 +92,27 @@ export const sourceGroups = [
     ],
   },
   {
-    label: "Right", lean: 1, color: "#9e2218",
+    label: "Right", id: "right",
     outlets: [
       { name: "New York Post", articles: 9, rating: "Right" },
       { name: "Fox News", articles: 8, rating: "Right" },
       { name: "Washington Times", articles: 5, rating: "Lean Right" },
     ],
   },
-].map(g => ({ ...g, articles: g.outlets.reduce((n, o) => n + o.articles, 0) }));
+];
 
-export const articlesReadTotal = sourceGroups.reduce((n, g) => n + g.articles, 0);
+const outletsRead = readingHistory.flatMap(g => g.outlets);
+const countArticles = (outlets) => outlets.reduce((n, o) => n + o.articles, 0);
+
+export const articlesReadTotal = countArticles(outletsRead);
+export const outletCount = outletsRead.length;
+// Average lean of every article read, from -1 (all Left) through 0 (Center) to 1 (all Right)
+export const averageLean = outletsRead.reduce((sum, o) => sum + ratingWeights[o.rating] * o.articles, 0) / articlesReadTotal;
+
+export const sourceGroups = readingHistory.map(g => {
+  const articles = countArticles(g.outlets);
+  return { ...g, articles, percent: Math.round((articles / articlesReadTotal) * 100) };
+});
 
 export const statsData = {
   articlesReadThisWeek: 247,

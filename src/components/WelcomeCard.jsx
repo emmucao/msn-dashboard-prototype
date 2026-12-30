@@ -8,7 +8,7 @@ export default function WelcomeCard() {
         <h2 className="welcome-title">Welcome back, {user.name.split(" ")[0]}</h2>
         <div className="welcome-sub">Pick up where you left off</div>
       </div>
-      <ArticleTiles articles={welcomeArticles} layout="four" />
+      <ArticleTiles articles={welcomeArticles} layout="four" autoRotate />
     </section>
   );
 }

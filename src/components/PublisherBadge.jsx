@@ -26,6 +26,15 @@ const PUBLISHER_DOMAINS = {
   "MINDEF Singapore":         "mindef.gov.sg",
 };
 
+export function PublisherIcon({ publisher }) {
+  const domain = PUBLISHER_DOMAINS[publisher];
+  return (
+    <span className="publisher-icon">
+      {domain ? <img src={`https://www.google.com/s2/favicons?domain=${domain}&sz=32`} alt="" /> : publisher[0]}
+    </span>
+  );
+}
+
 export default function PublisherBadge({ publisher }) {
   const domain = PUBLISHER_DOMAINS[publisher];
   const favicon = domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=16` : null;
@@ -39,6 +48,6 @@ export default function PublisherBadge({ publisher }) {
 }
 
 const s = {
-  badge: { display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12, fontWeight: 600, color: "#1a1a1a", background: "#eef1e7", padding: "2px 7px", borderRadius: 6 },
+  badge: { display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12, fontWeight: 600, color: "#2a2420", background: "#eef1e7", padding: "2px 7px", borderRadius: 6 },
   favicon: { width: 12, height: 12, objectFit: "contain", flexShrink: 0 },
 };

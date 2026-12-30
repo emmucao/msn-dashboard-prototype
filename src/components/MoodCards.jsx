@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useSeen } from "../useSeen";
 import { useIdleHint } from "../idleHints";
+import Grain from "./Grain";
 
 const CHEER_ARTICLES = [
   { url: "https://www.positive.news/environment/king-of-the-birds-set-to-return-to-englands-skies/" },
@@ -24,26 +25,45 @@ function getRandom(arr) {
 
 const openRandom = (pool) => window.open(getRandom(pool).url, "_blank");
 
+// A skewed tile with uneven edges and mottled pigment, like watercolor
+function PaintedTile({ id, stops, seed, ...box }) {
+  const tile = { ...box, transform: "skewX(-14)" };
+  return (
+    <g filter={`url(#${id}-edge)`}>
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          {stops.map((c, i) => <stop key={c} offset={i / (stops.length - 1)} stopColor={c} />)}
+        </linearGradient>
+        <filter id={`${id}-edge`} x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="2" seed={seed} />
+          <feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <Grain id={`${id}-grain`} mottle={0.8} grain={0.4} seed={seed} />
+        <clipPath id={`${id}-clip`}><rect {...tile} /></clipPath>
+      </defs>
+      <rect {...tile} fill={`url(#${id})`} />
+      <rect x="0" y="0" width="110" height="90" filter={`url(#${id}-grain)`} clipPath={`url(#${id}-clip)`} />
+    </g>
+  );
+}
+
+const FACE = "#5a3a22";
+
 function SmileIcon() {
   return (
     <svg className="mood-icon" viewBox="13 2 96 84" aria-hidden="true">
-      <defs>
-        <linearGradient id="smileFill" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffe08a" /><stop offset=".55" stopColor="#ffc655" /><stop offset="1" stopColor="#ff9d5c" />
-        </linearGradient>
-      </defs>
       <g className="confetti">
-        <rect x="16" y="12" width="9" height="10" rx="3" fill="#d94fe0" />
-        <rect x="98" y="8" width="8" height="9" rx="2.6" fill="#5b9bff" />
-        <rect x="100" y="56" width="8" height="9" rx="2.6" fill="#7cc04a" />
-        <rect x="32" y="76" width="7" height="8" rx="2.3" fill="#ff9f73" />
+        <rect x="16" y="12" width="9" height="10" rx="3" fill="#e8a3ad" />
+        <rect x="98" y="8" width="8" height="9" rx="2.6" fill="#8fb6cc" />
+        <rect x="100" y="56" width="8" height="9" rx="2.6" fill="#86b595" />
+        <rect x="32" y="76" width="7" height="8" rx="2.3" fill="#e6b27f" />
       </g>
       <g className="smile">
-        <rect x="32" y="14" width="50" height="56" rx="14" fill="url(#smileFill)" transform="skewX(-14)" />
-        <g className="smile-eyes" fill="#4a2508"><ellipse cx="39" cy="37" rx="3" ry="3.8" /><ellipse cx="56" cy="37" rx="3" ry="3.8" /></g>
-        <path className="smile-small" d="M38 47 Q46.5 55 55 47" fill="none" stroke="#4a2508" strokeWidth="3" strokeLinecap="round" />
-        <path className="smile-big" d="M37 46 Q46 62 56 46 Z" fill="#4a2508" stroke="#4a2508" strokeWidth="2.5" strokeLinejoin="round" />
-        <g fill="#ff7d5c" opacity=".55"><ellipse cx="32" cy="46" rx="4" ry="2.6" /><ellipse cx="62" cy="46" rx="4" ry="2.6" /></g>
+        <PaintedTile id="smileFill" seed={4} stops={["#f6dc9a", "#f2c983", "#eba48f"]} x="32" y="14" width="50" height="56" rx="14" />
+        <g className="smile-eyes" fill={FACE}><ellipse cx="39" cy="37" rx="3" ry="3.8" /><ellipse cx="56" cy="37" rx="3" ry="3.8" /></g>
+        <path className="smile-small" d="M38 47 Q46.5 55 55 47" fill="none" stroke={FACE} strokeWidth="3" strokeLinecap="round" />
+        <path className="smile-big" d="M37 46 Q46 62 56 46 Z" fill={FACE} stroke={FACE} strokeWidth="2.5" strokeLinejoin="round" />
+        <g fill="#e58f8c" opacity=".5"><ellipse cx="32" cy="46" rx="4" ry="2.6" /><ellipse cx="62" cy="46" rx="4" ry="2.6" /></g>
       </g>
     </svg>
   );
@@ -54,17 +74,12 @@ const PIPS = { three: [[43, 27], [56, 40], [69, 53]], five: [[43, 27], [69, 27],
 function DieIcon() {
   return (
     <svg className="mood-icon" viewBox="13 2 96 84" aria-hidden="true">
-      <defs>
-        <linearGradient id="dieFill" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#7aa7ff" /><stop offset=".5" stopColor="#3f6bff" /><stop offset="1" stopColor="#7a35d8" />
-        </linearGradient>
-      </defs>
-      <rect x="52" y="22" width="44" height="50" rx="12" fill="#cdbcf8" transform="skewX(-14)" />
+      <g opacity=".85"><PaintedTile id="dieBack" seed={9} stops={["#efb9c0", "#f0d3a6"]} x="52" y="22" width="44" height="50" rx="12" /></g>
       <g className="die">
+        <PaintedTile id="dieFill" seed={6} stops={["#86b896", "#76a5bb", "#808fbd"]} x="30" y="12" width="52" height="56" rx="14" />
         <g transform="skewX(-14)">
-          <rect x="30" y="12" width="52" height="56" rx="14" fill="url(#dieFill)" />
           {Object.entries(PIPS).map(([face, dots]) => (
-            <g key={face} className={`die-${face}`} fill="#fff">{dots.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="4.2" />)}</g>
+            <g key={face} className={`die-${face}`} fill="#fffbf3">{dots.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="4.2" />)}</g>
           ))}
         </g>
       </g>
