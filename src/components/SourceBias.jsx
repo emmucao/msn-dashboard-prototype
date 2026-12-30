@@ -63,7 +63,6 @@ function Arc() {
         <strong>{summary}</strong>
         <span>Your average</span>
       </div>
-      <div className="bias-ends" aria-hidden="true"><span>Left</span><span>Right</span></div>
     </div>
   );
 }
