@@ -28,7 +28,7 @@ A ranking message ("You're in the top 5% of business readers"), a strip of 20 ti
 Real articles from major news outlets. Each headline links directly to the source article and displays the publisher name alongside a favicon via the shared `PublisherBadge` component for instant recognition.
 
 ### Welcome Card
-Greets the user by name and offers four articles as slanted photo tiles. Hovering a tile at the back rotates it to the front, and the text below changes to that article's title and source. Tiles also work with a keyboard (Enter brings a tile forward, Enter again opens it) and by touch (tap once to bring forward, tap again to open). With reduced motion on, they switch without moving.
+Greets the user by name and offers four articles as slanted photo tiles. Hovering a tile at the back rotates it to the front, and the text below changes to that article's title and source. Tiles also work with a keyboard (Enter brings a tile forward, Enter again opens it) and by touch (tap once to bring forward, tap again to open). Until a card is used, its back tiles now and then bounce toward the front to show they can be brought forward, and small dots count its articles. With reduced motion on, nothing bounces and tiles switch without moving.
 
 ### Global News Map
 An interactive Leaflet world map with dual-ring story bubbles sized by article count per region. Clicking a bubble opens a modal panel listing real articles from that location — each with a publisher badge and external link — turning geography into a navigation tool.
@@ -43,7 +43,7 @@ A saved articles system with folders organized by topic. Users can see article c
 A reading metrics panel at the top of the dashboard showing articles read this week, articles shared this week, all-time totals, and a bar chart tracking weekly reading volume across the past month — designed to reward habitual engagement.
 
 ### Mood-Based Discovery
-Two compact cards, Cheer Me Up and Feeling Lucky, for serendipitous, non-algorithmic news discovery. The smiling tile and the die animate on hover. Each click opens a randomly selected article from a curated pool.
+Two compact cards, Cheer Me Up and Feeling Lucky, for serendipitous, non-algorithmic news discovery. The smiling tile and the die wiggle now and then, and animate fully on hover. Each click opens a randomly selected article from a curated pool.
 
 ### News Chat Bar
 A chat box in the footer for asking about the news. Includes attachment, voice input, and a model selector ("Smart"), bridging passive reading with active AI-assisted exploration.
@@ -101,6 +101,7 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
   - `main.jsx` — Entry point
   - `App.jsx` — Root layout and grid
   - `data.js` — Mock data (articles, collections, map markers, reading history by outlet)
+  - `idleHints.js` — Timing of the idle bounces: one card at a time, paused during use, stops after four rounds
   - `index.css` — Global styles, hover motion and responsive layout
   - `useSeen.js` — Detects when a card first scrolls into view
   - `components/`

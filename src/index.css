@@ -125,6 +125,10 @@ a { color: inherit; text-decoration: none; }
 .tile-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines); overflow: hidden; font-size: 14.5px; line-height: 1.35; font-weight: 600; }
 .two .tile-story-in { --lines: 3; }
 .two .tile-title { font-size: 13.5px; font-weight: 500; }
+.tile-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+.tile-dots { display: flex; gap: 3px; flex-shrink: 0; padding-right: 2px; }
+.tile-dots i { width: 6px; height: 6px; border-radius: 2px; background: #a9b09a; transform: skewX(-14deg); }
+.tile-dots .on { width: 13px; background: #1f55d6; }
 .tile-story:hover .tile-title { text-decoration: underline; text-underline-offset: 2px; }
 
 .welcome { padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
@@ -175,8 +179,9 @@ a { color: inherit; text-decoration: none; }
 .breakdown::backdrop { background: rgba(0, 0, 0, .35); }
 .breakdown-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 14px 0 8px; }
 
-/* Hover. Touch screens have none, so the mood icons play once when they scroll into view. */
-@media (hover: hover) {
+/* Hover. main.jsx sets data-mouse from real pointer events: remote desktops and some touch laptops
+   report "hover: none" while a mouse is in use, and a tap leaves :hover stuck on touch screens. */
+:where([data-mouse]) {
   .card:not(.lead, .map-col *):hover { translate: 0 -2px; box-shadow: 0 10px 26px rgba(40, 60, 110, .1); }
   :is(.lead, .map-col .card):hover { box-shadow: 0 10px 26px rgba(40, 60, 110, .1); }
   /* Covers the gap a lifted card leaves, so its bottom edge doesn't flicker */
@@ -190,24 +195,17 @@ a { color: inherit; text-decoration: none; }
   .week-bar { transition: opacity .15s; }
   .card:has(.week:hover) .week:not(:hover) .week-bar { opacity: .4; }
 }
-.mood:is(:hover, :focus-visible) { 
+.mood:is(.playing, :focus-visible), :where([data-mouse]) .mood:hover {
   .confetti, .smile-big, .die-five { opacity: 1; }
   .smile-small, .die-three { opacity: 0; }
+  .die-three, .die-five { transition: opacity 0s .32s; }
+}
+.mood.playing {
   .confetti { animation: pop .6s var(--spring); }
   .smile { animation: hop .6s var(--spring); }
   .smile-eyes { animation: blink .6s; }
   .die { animation: roll .7s cubic-bezier(.3, .7, .3, 1); }
-  .die-three, .die-five { transition: opacity 0s .32s; }
- }
-@media (hover: none) { .seen .mood { 
-  .confetti, .smile-big, .die-five { opacity: 1; }
-  .smile-small, .die-three { opacity: 0; }
-  .confetti { animation: pop .6s var(--spring); }
-  .smile { animation: hop .6s var(--spring); }
-  .smile-eyes { animation: blink .6s; }
-  .die { animation: roll .7s cubic-bezier(.3, .7, .3, 1); }
-  .die-three, .die-five { transition: opacity 0s .32s; }
- } }
+}
 @keyframes tile-in { from { opacity: 0; transform: translate(-26px, 10px) skewX(-14deg); } }
 @keyframes story-in { from { opacity: 0; } }
 @keyframes hop { 35% { transform: translateY(-9px) scaleY(1.05); } 70% { transform: scaleY(.94); } }
@@ -272,6 +270,8 @@ a { color: inherit; text-decoration: none; }
   .topics-grid { gap: 12px; }
   .small-topic { padding: 14px; }
   .two .tile-story-in { --lines: 4; }
+  /* Beside the topic name, because the source badge needs the full width */
+  .two .tile-dots { position: absolute; top: 20px; right: 14px; padding: 0; }
   /* iOS Safari zooms the page when a focused input is smaller than 16px */
   .top-bar .text-input, .chat-bar .text-input { font-size: 16px; }
 }
@@ -286,6 +286,8 @@ a { color: inherit; text-decoration: none; }
   .card:hover .tile { transform: skewX(-14deg); }
   .card:hover .tile.front img { transform: skewX(14deg); }
   .lead:hover .rank i { transform: skewX(-14deg); }
+  /* The still version of the idle wiggle */
+  .mood::before { content: "↗" / ""; position: absolute; top: 12px; right: 14px; font-size: 16px; color: #1f55d6; }
 }
 
 /* Water color of the tiles, so gaps between them don't show as white lines */

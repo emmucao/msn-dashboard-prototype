@@ -1,10 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import PublisherBadge from "./PublisherBadge";
 import { useSeen } from "../useSeen";
+import { useIdleHint } from "../idleHints";
 
 const SKEW = Math.tan((14 * Math.PI) / 180);
 const HOVER_DELAY = 90;
 const SWAP_MS = 560;
+const HINT_MS = 950;
+const HINT_STAGGER = 300;
+// A tile's hint: how far along its path to the front it is at each moment
+const HINT_STEPS = [[0, 0], [0.34, 0.15], [0.6, -0.025], [0.8, 0.04], [1, 0]];
 
 // Slots are where tiles sit, front first. Units are percent of the tile area's width:
 // center x and y, size relative to the front tile, and how far a tile drifts when the card is hovered.
@@ -46,15 +51,14 @@ function orbit(from, to, grow, size) {
     bend.x *= flatten;
     bend.y *= flatten;
   }
-  return Array.from({ length: 17 }, (_, i) => {
-    const t = i / 16;
+  return (t) => {
     const arc = Math.sin(Math.PI * t);
     return {
       translate: `${lerp(from.x, to.x, t) + bend.x * arc}px ${lerp(from.y, to.y, t) + bend.y * arc}px`,
       scale: lerp(from.s, to.s, t) + arc * grow,
       zIndex: t < 0.4 ? from.z : to.z,
     };
-  });
+  };
 }
 
 export default function ArticleTiles({ articles, layout }) {
@@ -69,9 +73,22 @@ export default function ArticleTiles({ articles, layout }) {
   const front = articles[order[0]];
   const openArticle = (a) => window.open(a.url, "_blank", "noopener");
 
+  // Each back tile in turn starts toward the front, then bounces back.
+  // Only runs before the first swap, while tile 0 is still in front.
+  const endHints = useIdleHint(areaRef, () => {
+    const to = readPose(tiles.current[0]);
+    tiles.current.slice(1).forEach((el, i) => {
+      const at = orbit(readPose(el), to, 0.07, el.offsetHeight);
+      const frames = HINT_STEPS.map(([offset, t]) => ({ offset, translate: at(t).translate, scale: at(t).scale, easing: "ease-in-out" }));
+      el.animate(frames, { id: "hint", duration: HINT_MS, delay: i * HINT_STAGGER });
+    });
+  });
+
   const bringForward = (article, fromSlot = -1) => {
+    endHints();
     before.current = tiles.current.map(readPose);
-    tiles.current.forEach(el => swapsOn(el).forEach(a => a.cancel()));
+    // Animations started here have ids; the CSS ones don't
+    tiles.current.forEach(el => el.getAnimations().filter(a => a.id).forEach(a => a.cancel()));
     hover.current.restingSlot = fromSlot;
     setOrder(prev => {
       const next = [...prev];
@@ -88,7 +105,8 @@ export default function ArticleTiles({ articles, layout }) {
     tiles.current.forEach((el, i) => {
       const to = readPose(el);
       if (Math.hypot(to.x - from[i].x, to.y - from[i].y) < 1 && to.s === from[i].s) return;
-      el.animate(orbit(from[i], to, i === order[0] ? 0.07 : -0.05, el.offsetHeight), { id: "swap", duration: SWAP_MS, easing: "cubic-bezier(.4, 0, .15, 1)" });
+      const at = orbit(from[i], to, i === order[0] ? 0.07 : -0.05, el.offsetHeight);
+      el.animate(Array.from({ length: 17 }, (_, k) => at(k / 16)), { id: "swap", duration: SWAP_MS, easing: "cubic-bezier(.4, 0, .15, 1)" });
     });
   }, [order]);
 
@@ -179,7 +197,12 @@ export default function ArticleTiles({ articles, layout }) {
       <a className="tile-story" href={front.url} target="_blank" rel="noreferrer" title={front.title} aria-live="polite">
         <span key={front.url} className="tile-story-in">
           <span className="tile-title">{front.title}</span>
-          <PublisherBadge publisher={front.publisher} />
+          <span className="tile-meta">
+            <PublisherBadge publisher={front.publisher} />
+            <span className="tile-dots" aria-hidden="true">
+              {articles.map((a, i) => <i key={a.url} className={i === order[0] ? "on" : undefined} />)}
+            </span>
+          </span>
         </span>
       </a>
     </div>

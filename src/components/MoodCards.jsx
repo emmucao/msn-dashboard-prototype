@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { useSeen } from "../useSeen";
+import { useIdleHint } from "../idleHints";
 
 const CHEER_ARTICLES = [
   { url: "https://www.positive.news/environment/king-of-the-birds-set-to-return-to-englands-skies/" },
@@ -70,20 +72,48 @@ function DieIcon() {
   );
 }
 
-export default function MoodCards() {
+const HINTS = {
+  cheer: [{}, { rotate: "-6deg", translate: "0 -3px" }, { rotate: "4deg" }, { rotate: "-2deg" }, {}],
+  lucky: [{}, { rotate: "10deg", translate: "0 -3px" }, { rotate: "-5deg" }, { rotate: "2deg" }, {}],
+};
+
+const matches = (query) => matchMedia(query).matches;
+const canMove = () => !matches("(prefers-reduced-motion: reduce)");
+
+function MoodCard({ kind, title, desc, pool, children }) {
   const [ref, seen] = useSeen();
+  const [playing, setPlaying] = useState(false);
+  // Touch screens have no hover, so the animation plays once when the card scrolls into view
+  const [intro, setIntro] = useState(() => matches("(hover: none)") && canMove());
+
+  // A class rather than :hover, so the animation always finishes and starts again on the next hover
+  const play = () => { if (canMove()) setPlaying(true); };
+  const endHints = useIdleHint(ref, () => {
+    const frames = HINTS[kind].map(f => ({ rotate: "0deg", translate: "0 0", easing: "ease-in-out", ...f }));
+    ref.current.querySelector(".smile, .die").animate(frames, { id: "hint", duration: 900 });
+  });
+
   return (
-    <div ref={ref} className={`mood-cards${seen ? " seen" : ""}`}>
-      <button className="card mood cheer" onClick={() => openRandom(CHEER_ARTICLES)}>
-        <SmileIcon />
-        <span className="mood-title">Cheer Me Up</span>
-        <span className="mood-desc">Positive news to brighten your day</span>
-      </button>
-      <button className="card mood lucky" onClick={() => openRandom(LUCKY_ARTICLES)}>
-        <DieIcon />
-        <span className="mood-title">Feeling Lucky</span>
-        <span className="mood-desc">A random article based on your likes</span>
-      </button>
+    <button
+      ref={ref}
+      className={`card mood ${kind}${playing || (intro && seen) ? " playing" : ""}`}
+      onClick={() => { endHints(); openRandom(pool); }}
+      onPointerEnter={e => { if (e.pointerType !== "touch") play(); }}
+      onFocus={e => { if (e.target.matches(":focus-visible")) play(); }}
+      onAnimationEnd={() => { setPlaying(false); setIntro(false); }}
+    >
+      {children}
+      <span className="mood-title">{title}</span>
+      <span className="mood-desc">{desc}</span>
+    </button>
+  );
+}
+
+export default function MoodCards() {
+  return (
+    <div className="mood-cards">
+      <MoodCard kind="cheer" title="Cheer Me Up" desc="Positive news to brighten your day" pool={CHEER_ARTICLES}><SmileIcon /></MoodCard>
+      <MoodCard kind="lucky" title="Feeling Lucky" desc="A random article based on your likes" pool={LUCKY_ARTICLES}><DieIcon /></MoodCard>
     </div>
   );
 }
