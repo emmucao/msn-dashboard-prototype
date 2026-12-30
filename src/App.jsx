@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Sidebar from "./components/Sidebar";
-import TopBar from "./components/TopBar";
+import NewsHeader from "./components/NewsHeader";
 import TopTopics from "./components/TopTopics";
 import WelcomeCard from "./components/WelcomeCard";
 import Headlines from "./components/Headlines";
@@ -10,9 +10,10 @@ import YourStats from "./components/YourStats";
 import SourceBias from "./components/SourceBias";
 import GlobalMap from "./components/GlobalMap";
 import ChatBar from "./components/ChatBar";
+import NotBuilt from "./components/NotBuilt";
 
 export default function App() {
-  const [active, setActive] = useState("dashboard");
+  const [page, setPage] = useState("News");
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -22,55 +23,52 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
-  const selectPage = (id) => {
-    setActive(id);
+  const openPage = (name) => {
+    setPage(name);
     setMenuOpen(false);
   };
+  const openMenu = () => setMenuOpen(true);
 
   return (
-    <div style={s.app}>
-      <Sidebar active={active} setActive={selectPage} open={menuOpen} />
+    <div className="app">
+      <Sidebar page={page} onOpen={openPage} open={menuOpen} onClose={() => setMenuOpen(false)} />
       {menuOpen && <div className="menu-backdrop" onClick={() => setMenuOpen(false)} />}
 
-      <div style={s.main}>
-        <TopBar menuOpen={menuOpen} onOpenMenu={() => setMenuOpen(true)} />
+      {page !== "News" ? (
+        <NotBuilt page={page} onBack={() => openPage("News")} menuOpen={menuOpen} onOpenMenu={openMenu} />
+      ) : (
+        <main className="main">
+          <NewsHeader menuOpen={menuOpen} onOpenMenu={openMenu} onOpen={openPage} />
 
-        <div className="content" style={s.content}>
-          {/* Row 1 — how you read: welcome | your stats | source bias */}
-          <div className="reading-row">
-            <WelcomeCard />
-            <YourStats />
-            <SourceBias />
-          </div>
+          <div className="content">
+            <h1 className="page-title">Let’s catch up on the news</h1>
 
-          {/* Row 2 — topics */}
-          <TopTopics />
-
-          {/* Row 3 — headlines + mood | collections | global map */}
-          <div className="bottom-row">
-            <div style={s.leftCol}>
-              <Headlines />
-              <MoodCards />
+            {/* Row 1 — how you read: welcome | your stats | source bias */}
+            <div className="reading-row">
+              <WelcomeCard />
+              <YourStats />
+              <SourceBias />
             </div>
 
-            <Collections />
+            {/* Row 2 — topics */}
+            <TopTopics />
 
-            <div className="map-col" style={s.mapCol}>
-              <GlobalMap />
+            {/* Row 3 — headlines + mood | collections | global map */}
+            <div className="bottom-row">
+              <div className="headlines-col">
+                <Headlines />
+                <MoodCards />
+              </div>
+              <Collections />
+              <div className="map-col">
+                <GlobalMap />
+              </div>
             </div>
           </div>
-        </div>
 
-        <ChatBar />
-      </div>
+          <ChatBar />
+        </main>
+      )}
     </div>
   );
 }
-
-const s = {
-  app: { display: "flex", width: "100%", height: "100%", maxHeight: "100%", background: "#f3f0eb", overflow: "hidden" },
-  main: { flex: 1, display: "flex", flexDirection: "column", minWidth: 0, height: "100%", maxHeight: "100%", overflow: "hidden" },
-  content: { flex: 1, overflowY: "auto", overscrollBehavior: "contain", display: "flex", flexDirection: "column", gap: 16, minHeight: 0 },
-  leftCol: { display: "flex", flexDirection: "column", gap: 14, flex: 1 },
-  mapCol: { display: "flex", flexDirection: "column", minHeight: 0 },
-};

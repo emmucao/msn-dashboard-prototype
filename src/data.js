@@ -1,49 +1,52 @@
 export const user = { name: "Mark Johnson", initials: "MJ" };
 
-export const topTopics = [
-  {
-    id: 1,
-    label: "Today's Money",
-    value: "$53,000",
-    delta: "+55%",
-    up: true,
-    icon: "💰",
-    article: {
-      title: "Fed holds rates steady as inflation cools to 2.4%",
-      publisher: "Financial Times",
-      image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&q=80",
-      url: "https://ft.com",
-    },
-  },
-  {
-    id: 2,
-    label: "Economy & Business",
-    value: "+3,052",
-    delta: "-14%",
-    up: false,
-    icon: "📄",
-    article: {
-      title: "Global supply chains show signs of strain after tariff hike",
-      publisher: "Reuters",
-      image: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400&q=80",
-      url: "https://reuters.com",
-    },
-  },
-  {
-    id: 3,
-    label: "Sports",
-    value: "$173,000",
-    delta: "+8%",
-    up: true,
-    icon: "🏅",
-    article: {
-      title: "NBA playoffs: Warriors edge Celtics in overtime thriller",
-      publisher: "ESPN",
-      image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400&q=80",
-      url: "https://espn.com",
-    },
-  },
+const office = "https://images.unsplash.com/photo-1606836591695-4d58a73eba1e?q=80&w=800&auto=format&fit=crop";
+const stocks = { title: "Stocks Hit Record High", publisher: "The New York Times", url: "https://www.nytimes.com/2026/04/15/business/stocks-record-iran-war.html", image: office };
+
+// `tone` is the tile color shown while an article waits behind the front one.
+// `focus` is the CSS object-position that keeps the subject in frame.
+export const welcomeArticles = [
+  { ...stocks, tone: "peach", focus: "62% 50%" },
+  { title: "‘King of the birds’ set to return to England’s skies", publisher: "Positive News", url: "https://www.positive.news/environment/king-of-the-birds-set-to-return-to-englands-skies/", image: "/articles/golden-eagle.webp", tone: "sky" },
+  { title: "Researchers puzzle over rash of baby monkey kidnappings", publisher: "NPR", url: "https://www.npr.org/2025/05/19/nx-s1-5395983/baby-monkey-kidnappings-capuchin-howler-culture", image: "/articles/capuchin.webp", tone: "plum" },
+  { title: "Giant robots battle it out in Detroit’s Robowar", publisher: "NPR", url: "https://www.npr.org/2026/03/13/nx-s1-5680260/robowar-robot-battle-detroit", image: "/articles/giant-robot.webp", tone: "blue" },
 ];
+
+const supplyChains = { title: "Global supply chains show signs of strain after tariff hike", publisher: "Reuters", url: "https://reuters.com", image: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400&q=80" };
+const fedRates = { title: "Fed holds rates steady as inflation cools to 2.4%", publisher: "Financial Times", url: "https://ft.com", image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&q=80" };
+const taxRefunds = { title: "Tax season’s big refunds are smaller than expected", publisher: "NPR", url: "https://www.npr.org/2026/04/15/nx-s1-5785059/tax-refunds-less-than-expected", image: "/articles/twenty-dollar-bills.webp" };
+
+// Story counts and the reader ranking are sample data. The 85-story total matches the weekly chart in Your Stats.
+export const topTopics = {
+  business: {
+    label: "Business",
+    stories: 31,
+    articles: [{ ...supplyChains, tone: "sky" }, { ...stocks, tone: "blue", focus: "62% 50%" }],
+    briefing: [
+      supplyChains,
+      stocks,
+      { title: "Ibovespa hits record 197,324 as dollar falls to R$5.01", publisher: "The Rio Times", url: "https://www.riotimesonline.com/" },
+    ],
+  },
+  money: {
+    label: "Money",
+    stories: 18,
+    articles: [{ ...fedRates, tone: "blue" }, { ...taxRefunds, tone: "leaf" }],
+    briefing: [
+      fedRates,
+      taxRefunds,
+      { title: "UK house prices fall in London and South East as mortgage approvals drop 4% year-on-year", publisher: "House of Commons Library", url: "https://commonslibrary.parliament.uk/research-briefings/sn02820/" },
+    ],
+  },
+  sports: {
+    label: "Sports",
+    stories: 12,
+    articles: [
+      { title: "NBA playoffs: Warriors edge Celtics in overtime thriller", publisher: "ESPN", url: "https://espn.com", image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400&q=80", tone: "plum" },
+      { title: "A last long training run before the Boston Marathon", publisher: "NPR", url: "https://www.npr.org/2026/04/15/nx-s1-5763885/a-last-long-training-run-before-the-boston-marathon", image: "/articles/boston-marathon.webp", tone: "peach" },
+    ],
+  },
+};
 
 export const headlines = [
   { id: 1, color: "#0067b8", text: "Starmer holds off from emergency measures", publisher: "BBC News", time: "22 DEC 7:20 PM" },

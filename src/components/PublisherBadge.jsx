@@ -9,6 +9,7 @@ const PUBLISHER_DOMAINS = {
   "CNN":                      "cnn.com",
   "CBS News":                 "cbsnews.com",
   "NPR":                      "npr.org",
+  "Positive News":            "positive.news",
   "Financial Times":          "ft.com",
   "ESPN":                     "espn.com",
   "Nature":                   "nature.com",
@@ -38,6 +39,6 @@ export default function PublisherBadge({ publisher }) {
 }
 
 const s = {
-  badge: { display: "inline-flex", alignItems: "center", gap: 4, fontSize: 11, fontWeight: 600, color: "#1a1a1a", background: "#f0ece7", padding: "2px 7px", borderRadius: 3 },
+  badge: { display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12, fontWeight: 600, color: "#1a1a1a", background: "#eef1e7", padding: "2px 7px", borderRadius: 6 },
   favicon: { width: 12, height: 12, objectFit: "contain", flexShrink: 0 },
 };

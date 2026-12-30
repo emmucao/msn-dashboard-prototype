@@ -22,13 +22,13 @@ MSN News reaches millions of users through Microsoft Copilot, but the existing i
 ## Features
 
 ### Personalized Top Topics
-Three topic cards tailored to the user's reading history. Each card surfaces a live article preview with image, publisher badge, and headline — replacing static metrics with content that invites action.
+A ranking message ("You're in the top 5% of business readers"), a strip of 20 tiles that shows what 5% means, and a three-story briefing. "Why am I seeing this?" explains the ranking and lets the reader hide it or see less business news. Money and Sports each hold two article tiles. The ranking and story counts are sample data.
 
 ### Top Headlines Today
 Real articles from major news outlets. Each headline links directly to the source article and displays the publisher name alongside a favicon via the shared `PublisherBadge` component for instant recognition.
 
 ### Welcome Card
-A hero card that greets the user by name and links to the article they left off reading, overlaid on a contextual background image. Acts as a personalized entry point back into the news feed.
+Greets the user by name and offers four articles as slanted photo tiles. Hovering a tile at the back rotates it to the front, and the text below changes to that article's title and source. Tiles also work with a keyboard (Enter brings a tile forward, Enter again opens it) and by touch (tap once to bring forward, tap again to open). With reduced motion on, they switch without moving.
 
 ### Global News Map
 An interactive Leaflet world map with dual-ring story bubbles sized by article count per region. Clicking a bubble opens a modal panel listing real articles from that location — each with a publisher badge and external link — turning geography into a navigation tool.
@@ -43,19 +43,19 @@ A saved articles system with folders organized by topic. Users can see article c
 A reading metrics panel at the top of the dashboard showing articles read this week, articles shared this week, all-time totals, and a bar chart tracking weekly reading volume across the past month — designed to reward habitual engagement.
 
 ### Mood-Based Discovery
-Two compact cards — Cheer Me Up and Feeling Lucky — for serendipitous, non-algorithmic news discovery. Each click opens a randomly selected article from a curated pool.
+Two compact cards, Cheer Me Up and Feeling Lucky, for serendipitous, non-algorithmic news discovery. The smiling tile and the die animate on hover. Each click opens a randomly selected article from a curated pool.
 
-### MSN News Chat Bar
-A full-width chat interface in the footer, allowing users to query the news naturally. Includes attachment, voice input, and a model selector ("Smart") — bridging passive reading with active AI-assisted exploration.
+### News Chat Bar
+A chat box in the footer for asking about the news. Includes attachment, voice input, and a model selector ("Smart"), bridging passive reading with active AI-assisted exploration.
 
 ### Sidebar Navigation
-A persistent left sidebar with primary nav (Dashboard, My Feed, Discover, Saved, Alerts), topic shortcuts (Finance, Sports, Politics, Collections), a recent searches list, and the signed-in user in the footer. On phones it opens from a menu button.
+Follows Copilot's own sidebar (New, Search, Library, Notebooks, Shopping, News, More, Projects and Recent), with the signed-in user at the bottom. It collapses to icons, and on phones it opens from a menu button. Only News is part of this prototype, so the other items open a short page with a way back.
 
 ---
 
 ## Design Philosophy
 
-The visual language mirrors Microsoft Copilot's warm off-white palette, rounded card system, and clean sans-serif typography. Every design decision prioritizes clarity and trust — publisher branding is explicit, political lean is visible, and reading behavior is surfaced rather than hidden. The experience is built to feel native to the Copilot ecosystem while pushing the product forward for a new generation of news consumers.
+The visual language mirrors Microsoft Copilot's light palette, rounded card system, and clean sans-serif typography. Every design decision prioritizes clarity and trust — publisher branding is explicit, political lean is visible, and reading behavior is surfaced rather than hidden. The experience is built to feel native to the Copilot ecosystem while pushing the product forward for a new generation of news consumers.
 
 ---
 
@@ -101,12 +101,15 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
   - `main.jsx` — Entry point
   - `App.jsx` — Root layout and grid
   - `data.js` — Mock data (articles, collections, map markers, reading history by outlet)
-  - `index.css` — Global reset and responsive layout
+  - `index.css` — Global styles, hover motion and responsive layout
+  - `useSeen.js` — Detects when a card first scrolls into view
   - `components/`
-    - `Sidebar.jsx` — Navigation sidebar with primary nav, topics, recents, and signed-in user footer
-    - `TopBar.jsx` — Search bar, settings, and notifications
-    - `TopTopics.jsx` — Personalized topic cards with article previews
-    - `WelcomeCard.jsx` — User welcome hero card linking to last-read article
+    - `Sidebar.jsx` — Copilot sidebar with projects, recents, and signed-in user footer
+    - `NewsHeader.jsx` — Topic tabs, search and preferences
+    - `NotBuilt.jsx` — Page shown for Copilot areas outside this prototype
+    - `ArticleTiles.jsx` — Slanted article tiles that rotate to the front
+    - `TopTopics.jsx` — Business ranking and briefing, with Money and Sports tiles
+    - `WelcomeCard.jsx` — Greeting with four article tiles
     - `Headlines.jsx` — Top headlines with publisher badges
     - `MoodCards.jsx` — Cheer Me Up / Feeling Lucky discovery cards
     - `Collections.jsx` — Saved collections
@@ -114,8 +117,14 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
     - `SourceBias.jsx` — Source political diversity arc visualization
     - `SourceBreakdown.jsx` — Panel listing outlets by political leaning
     - `GlobalMap.jsx` — Interactive world news map with article panel
-    - `ChatBar.jsx` — MSN News chat footer
+    - `ChatBar.jsx` — News chat footer
     - `PublisherBadge.jsx` — Shared favicon + publisher name badge used across cards
+
+---
+
+## Image Credits
+
+Photographers and licenses for the article photos are listed in [`public/articles/CREDITS.md`](public/articles/CREDITS.md).
 
 ---
 

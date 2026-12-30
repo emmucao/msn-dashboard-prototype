@@ -11,7 +11,7 @@ export default function SourceBias() {
   const dotY = 82 - 64 * Math.sin(dotAngle);
 
   return (
-    <div style={s.card}>
+    <div className="card" style={s.card}>
       <div style={s.header}>
         <div style={s.title}>Source Political Diversity</div>
         <div style={s.subtitle}>Political leaning of the {articlesReadTotal} articles you've read</div>
@@ -66,10 +66,10 @@ export default function SourceBias() {
 }
 
 const s = {
-  card: { background: "#fff", border: "1px solid #e8e4de", borderRadius: 14, padding: "13px 15px", display: "flex", flexDirection: "column" },
+  card: { padding: "16px 18px", display: "flex", flexDirection: "column" },
   header: { marginBottom: 8 },
   title: { fontSize: 14, fontWeight: 600, color: "#1a1a1a" },
-  subtitle: { fontSize: 11.5, color: "#707070", marginTop: 2 },
+  subtitle: { fontSize: 12, color: "#707070", marginTop: 2 },
   gaugeWrap: { display: "flex", justifyContent: "center", alignItems: "center", flex: 1, margin: "4px 0 8px" },
   gauge: { width: "100%", maxWidth: 230, height: "auto" },
   endLabel: { fontSize: 9, fill: "#666" },
@@ -77,9 +77,9 @@ const s = {
   row: { display: "flex", alignItems: "center", gap: 7 },
   rowDot: { width: 8, height: 8, borderRadius: "50%", flexShrink: 0 },
   rowLabel: { fontSize: 12, color: "#555", width: 36 },
-  rowBar: { flex: 1, height: 4, background: "#f0ece7", borderRadius: 2, overflow: "hidden" },
+  rowBar: { flex: 1, height: 4, background: "#eef1e7", borderRadius: 2, overflow: "hidden" },
   rowFill: { height: "100%", borderRadius: 2 },
   rowVal: { fontSize: 12, color: "#666", width: 28, textAlign: "right" },
-  link: { alignSelf: "flex-start", background: "none", border: "none", padding: "12px 0 0", fontSize: 12.5, fontFamily: "inherit", color: "#0067b8", textAlign: "left", cursor: "pointer" },
+  link: { alignSelf: "flex-start", background: "none", border: "none", padding: "10px 0 0", fontSize: 12.5, fontFamily: "inherit", color: "#1f55d6", textAlign: "left", cursor: "pointer" },
   arrow: { fontSize: 13 },
 };
