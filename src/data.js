@@ -2,10 +2,13 @@ export const user = { name: "Mark Johnson", initials: "MJ" };
 
 // `tone` is the tile color shown while an article waits behind the front one.
 // `focus` is the CSS object-position that keeps the subject in frame.
+// `frames` does the same for a wide subject like a logo, with one [x, y, zoom] per tile position
+// (front, left, top right, bottom right). x and y are percent of the tile's width and height.
+// A framed photo needs an aspect ratio of about 90:52.
 export const welcomeArticles = [
   { title: "Stocks Hit Record High", publisher: "The New York Times", url: "https://www.nytimes.com/2026/04/15/business/stocks-record-iran-war.html", image: "https://images.unsplash.com/photo-1606836591695-4d58a73eba1e?q=80&w=800&auto=format&fit=crop", tone: "peach", focus: "62% 50%" },
   { title: "‘King of the birds’ set to return to England’s skies", publisher: "Positive News", url: "https://www.positive.news/environment/king-of-the-birds-set-to-return-to-englands-skies/", image: "/articles/golden-eagle.webp", tone: "sky" },
-  { title: "Allbirds shares soar on a very 2026 pivot to AI", publisher: "CNN", url: "https://www.cnn.com/2026/04/15/investing/allbirds-pivot-to-ai", image: "/articles/allbirds-store.webp", tone: "plum", focus: "50% 0%" },
+  { title: "Allbirds shares soar on a very 2026 pivot to AI", publisher: "CNN", url: "https://www.cnn.com/2026/04/15/investing/allbirds-pivot-to-ai", image: "/articles/allbirds-store.webp", tone: "plum", frames: [[3, 21, 1.37], [-11, 0, 1], [15, 13, 1.22], [10, 18, 1.33]] },
   { title: "7-Eleven plans to close 645 stores in North America this year", publisher: "CBS News", url: "https://www.cbsnews.com/news/7-eleven-store-closures-fiscal-year-2026/", image: "/articles/seven-eleven-store.webp", tone: "leaf" },
 ];
 

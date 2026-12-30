@@ -33,6 +33,13 @@ const LAYOUTS = {
   },
 };
 
+// Moves and zooms a photo inside its tile. `x` and `y` are percent of the tile's width and height.
+// The shift happens in the tile's skewed space, so x makes up for the lean.
+const frameStyle = ([x, y, zoom], tile) => {
+  const dy = (y / 100) * tile.h;
+  return { translate: `${(x / 100) * tile.w + SKEW * dy}cqw ${dy}cqw`, scale: String(zoom) };
+};
+
 const swapsOn = (el) => el.getAnimations().filter(a => a.id === "swap");
 const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -202,7 +209,8 @@ export default function ArticleTiles({ articles, layout, autoRotate = false }) {
                   "--dx": `${dx / s}px`, "--dy": `${dy / s}px`, "--i": slot,
                 }}
               >
-                <img src={a.image} alt="" draggable="false" style={{ objectPosition: a.focus }} />
+                <img src={a.image} alt="" draggable="false" className={a.frames ? "framed" : undefined}
+                  style={a.frames ? frameStyle(a.frames[slot], tile) : { objectPosition: a.focus }} />
               </button>
             );
           })}
