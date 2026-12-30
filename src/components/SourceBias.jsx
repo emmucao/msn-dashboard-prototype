@@ -8,19 +8,14 @@ const ARC = { cx: 130, cy: 122, r: 104, width: 20 };
 const ARC_PATH = `M${ARC.cx - ARC.r} ${ARC.cy} A${ARC.r} ${ARC.r} 0 0 1 ${ARC.cx + ARC.r} ${ARC.cy}`;
 // An average closer to 0 than this counts as near the center
 const CENTER = 0.1;
-// Where the center and right colors start on the arc. Each runs to the right end and the next covers it, so no seams show.
-const ARC_OVERLAYS = [{ id: "center", from: -CENTER }, { id: "right", from: CENTER }];
+// Colors at even steps along the arc, from the left end to the right end
+const ARC_COLORS = ["#5f8cab", "#7f9fc4", "#a3b4d4", "#d6cab9", "#e8bf9c", "#dc9a82", "#c0705c"];
 const MAX_ICONS = 3;
 
 // Where a lean from -1 to 1 falls on the arc
 const arcPoint = (lean) => {
   const angle = Math.PI * (1 - (lean + 1) / 2);
   return { x: ARC.cx + ARC.r * Math.cos(angle), y: ARC.cy - ARC.r * Math.sin(angle) };
-};
-
-const arcFrom = (lean) => {
-  const { x, y } = arcPoint(lean);
-  return `M${x} ${y} A${ARC.r} ${ARC.r} 0 0 1 ${ARC.cx + ARC.r} ${ARC.cy}`;
 };
 
 function describe(lean) {
@@ -45,14 +40,16 @@ function Arc() {
       <div className="bias-arc">
         <svg viewBox="0 4 260 132" aria-hidden="true">
           <defs>
+            {/* Stops follow the curve, so each color lands at its step along the arc */}
+            <linearGradient id="bias-gradient" gradientUnits="userSpaceOnUse" x1={ARC.cx - ARC.r} y1="0" x2={ARC.cx + ARC.r} y2="0">
+              {ARC_COLORS.map((color, i) => (
+                <stop key={color} offset={(arcPoint((i / (ARC_COLORS.length - 1)) * 2 - 1).x - (ARC.cx - ARC.r)) / (2 * ARC.r)} stopColor={color} />
+              ))}
+            </linearGradient>
             <filter id="bias-sheen" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" /></filter>
             <mask id="bias-mask"><path d={ARC_PATH} fill="none" stroke="#fff" strokeWidth={ARC.width} strokeLinecap="round" /></mask>
           </defs>
-          <path className="bias-segment lean-left" d={ARC_PATH} strokeWidth={ARC.width} strokeLinecap="round" />
-          {ARC_OVERLAYS.map(({ id, from }) => (
-            <path key={id} className={`bias-segment lean-${id}`} d={arcFrom(from)} strokeWidth={ARC.width} />
-          ))}
-          <circle className="bias-cap lean-right" cx={ARC.cx + ARC.r} cy={ARC.cy} r={ARC.width / 2} />
+          <path d={ARC_PATH} fill="none" stroke="url(#bias-gradient)" strokeWidth={ARC.width} strokeLinecap="round" />
           <g mask="url(#bias-mask)">
             <path className="bias-sheen" d={ARC_PATH} pathLength="100" fill="none" stroke="#fff" strokeWidth={ARC.width} strokeLinecap="round" filter="url(#bias-sheen)" />
           </g>

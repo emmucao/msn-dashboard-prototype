@@ -218,8 +218,6 @@ a { color: inherit; text-decoration: none; }
 .bias-gauge { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 262px; margin: auto; padding-bottom: 6px; container-type: inline-size; }
 .bias-arc { grid-area: 1 / 1; }
 .bias-arc svg { display: block; width: 100%; overflow: visible; }
-.bias-segment { fill: none; stroke: var(--lean-fill); }
-.bias-cap { fill: var(--lean-fill); }
 .bias-dot { fill: var(--lean); }
 .bias-sheen { stroke-dasharray: 14 200; stroke-dashoffset: 24; opacity: .55; }
 .bias-marker { filter: drop-shadow(0 2px 4px rgba(74, 58, 40, .28)); transition: transform .35s var(--spring); }
@@ -448,7 +446,7 @@ a { color: inherit; text-decoration: none; }
 .week-chart { display: flex; gap: 5px; align-items: flex-end; flex: 1; min-height: 72px; }
 .week { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; align-self: stretch; min-width: 0; }
 .week-bar { flex: 1; width: 100%; display: flex; align-items: flex-end; }
-.week-fill { width: 100%; background: #9bb4c6; border-radius: 8px 8px 3px 3px; min-height: 4px; }
+.week-fill { width: 100%; background: linear-gradient(160deg, #e2bd88, #c9b9b4 28%, #9fb3cf 55%, #6d98b6); border-radius: 8px 8px 3px 3px; min-height: 4px; }
 .week-val { font-size: 11px; color: #5d524b; font-weight: 500; }
 .week-name { font-size: 11px; color: var(--gray); text-align: center; white-space: nowrap; }
 .collections-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
