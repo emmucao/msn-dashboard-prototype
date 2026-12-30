@@ -25,7 +25,7 @@ MSN News reaches millions of users through Microsoft Copilot, but the existing i
 A ranking message ("You're in the top 5% of business readers"), a strip of 20 tiles that shows what 5% means, and a three-story briefing. "Why am I seeing this?" explains the ranking and lets the reader hide it or see less business news. Money and Sports each hold two article tiles. The ranking and story counts are sample data.
 
 ### Top Headlines Today
-Real articles from major news outlets. Each headline links directly to the source article and displays the publisher name alongside a favicon via the shared `PublisherBadge` component for instant recognition.
+Real articles from major news outlets. Each headline links directly to the source article and displays the publisher name alongside a favicon via the shared `PublisherBadge` component for instant recognition. The **Today** tab shows these headlines together with the Business and Money briefings already titled as today's stories. The **Saved** tab shows the saved collections. **For you** is the main dashboard.
 
 ### Welcome Card
 Greets the user by name and offers four articles as slanted photo tiles. Hovering a tile at the back rotates it to the front, and the text below changes to that article's title and source. Tiles also work with a keyboard (Enter brings a tile forward, Enter again opens it) and by touch (tap once to bring forward, tap again to open). Until a card is used, its back tiles now and then bounce toward the front to show they can be brought forward, and small dots count its articles. With reduced motion on, nothing bounces and tiles switch without moving.
@@ -36,14 +36,11 @@ An interactive Leaflet world map with dual-ring story bubbles sized by article c
 ### Source Political Diversity
 A left-to-right gradient arc visualizing the political lean of the articles the user has read, with a glowing dot indicating current skew and a bar breakdown of left, center, and right article counts. "View a breakdown of your sources" opens a panel listing the outlets in each group with their article counts. Outlet leanings are [AllSides Media Bias Ratings](https://www.allsides.com/media-bias/ratings); the article counts are sample data. Designed to give readers transparency rather than leaving algorithmic bias invisible.
 
-### Collections
-A saved articles system with folders organized by topic. Users can see article counts and creation dates, browse deeper via a "+ 5 more collections" link, or start a new folder with "+ Add new collection".
-
-### Your Stats
-A reading metrics panel at the top of the dashboard showing articles read this week, articles shared this week, all-time totals, and a bar chart tracking weekly reading volume across the past month — designed to reward habitual engagement.
+### Collections and Your Stats
+One card at the top of the dashboard, with tabs to switch between them. Collections are saved-article folders: each shows an article count and a date, with "+ 5 more collections" and "+ Add new collection". Your Stats shows articles read this week, articles shared this week, and a bar chart of weekly reading. The same collections are also on the Saved tab.
 
 ### Mood-Based Discovery
-Two compact cards, Cheer Me Up and Feeling Lucky, for serendipitous, non-algorithmic news discovery. The smiling tile and the die wiggle now and then, and animate fully on hover. Each click opens a randomly selected article from a curated pool.
+Two compact cards, Cheer Me Up and Feeling Lucky, beside Top Headlines Today. The smiling tile and the die wiggle now and then, and animate fully on hover. Each click opens a randomly selected article from a curated pool.
 
 ### News Chat Bar
 A chat box in the footer for asking about the news. Includes attachment, voice input, and a model selector ("Smart"), bridging passive reading with active AI-assisted exploration.
@@ -106,7 +103,10 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
   - `useSeen.js` — Detects when a card first scrolls into view
   - `components/`
     - `Sidebar.jsx` — Copilot sidebar with projects, recents, and signed-in user footer
-    - `NewsHeader.jsx` — Topic tabs, search and preferences
+    - `NewsHeader.jsx` — For you, Today and Saved tabs, search and preferences
+    - `TodayView.jsx` — Top headlines and today's briefings
+    - `SavedView.jsx` — Saved collections
+    - `LibraryCard.jsx` — Collections and Your Stats tabs
     - `NotBuilt.jsx` — Page shown for Copilot areas outside this prototype
     - `ArticleTiles.jsx` — Slanted article tiles that rotate to the front
     - `TopTopics.jsx` — Business ranking and briefing, with Money and Sports tiles
@@ -114,7 +114,7 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
     - `Headlines.jsx` — Top headlines with publisher badges
     - `MoodCards.jsx` — Cheer Me Up / Feeling Lucky discovery cards
     - `Collections.jsx` — Saved collections
-    - `YourStats.jsx` — Reading totals and weekly chart
+    - `YourStats.jsx` — This week's reading and the weekly chart
     - `SourceBias.jsx` — Source political diversity arc visualization
     - `SourceBreakdown.jsx` — Panel listing outlets by political leaning
     - `GlobalMap.jsx` — Interactive world news map with article panel

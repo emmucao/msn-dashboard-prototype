@@ -120,13 +120,13 @@ export default function GlobalMap() {
 }
 
 const s = {
-  card: { padding: "16px 18px", display: "flex", flexDirection: "column", flex: 1 },
-  header: { display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 8 },
+  card: { padding: "14px 16px", display: "flex", flexDirection: "column" },
+  header: { display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 4 },
   title: { fontSize: 14, fontWeight: 600, color: "#1a1a1a" },
   meta: { fontSize: 12, color: "#1a7a40" },
-  mapWrap: { flex: 1, minHeight: 200, display: "flex", flexDirection: "column", gap: 8 },
+  mapWrap: { display: "flex", flexDirection: "column", gap: 6 },
   mapDesc: { fontSize: 12, color: "#707070" },
-  mapInner: { flex: 1, borderRadius: 10, overflow: "hidden", position: "relative", isolation: "isolate" },
+  mapInner: { borderRadius: 10, overflow: "hidden", position: "relative", isolation: "isolate" },
   backdrop: { position: "absolute", inset: 0, background: "rgba(0,0,0,0.35)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 10 },
   lightbox: { background: "#fff", borderRadius: 12, border: "1px solid #e4e8dc", overflow: "hidden", width: "80%", maxWidth: 340, maxHeight: "75%", display: "flex", flexDirection: "column", boxShadow: "0 8px 32px rgba(0,0,0,0.18)" },
   panelHeader: { display: "flex", alignItems: "center", gap: 6, padding: "10px 12px", borderBottom: "1px solid #eef0e8", flexShrink: 0 },

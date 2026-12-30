@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { Search, SlidersHorizontal, Menu } from "lucide-react";
 
-const tabs = ["For you", "My feed", "Finance", "Sports", "Politics", "Saved", "Alerts"];
+const tabs = ["For you", "Today", "Saved"];
 
-export default function NewsHeader({ menuOpen, onOpenMenu, onOpen }) {
-  const [tab, setTab] = useState(tabs[0]);
+export default function NewsHeader({ tab, onTab, menuOpen, onOpenMenu, onOpen }) {
   const [query, setQuery] = useState("");
 
   return (
@@ -14,7 +13,7 @@ export default function NewsHeader({ menuOpen, onOpenMenu, onOpen }) {
       </button>
       <div className="tabs">
         {tabs.map(t => (
-          <button key={t} className="tab" aria-pressed={tab === t} onClick={() => setTab(t)}>{t}</button>
+          <button key={t} className="tab" aria-pressed={tab === t} onClick={() => onTab(t)}>{t}</button>
         ))}
       </div>
       <label className="search-wrap">
