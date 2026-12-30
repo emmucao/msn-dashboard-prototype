@@ -26,6 +26,15 @@ const PUBLISHER_DOMAINS = {
   "MINDEF Singapore":         "mindef.gov.sg",
 };
 
+export function PublisherIcon({ publisher }) {
+  const domain = PUBLISHER_DOMAINS[publisher];
+  return (
+    <span className="publisher-icon">
+      {domain ? <img src={`https://www.google.com/s2/favicons?domain=${domain}&sz=32`} alt="" /> : publisher[0]}
+    </span>
+  );
+}
+
 export default function PublisherBadge({ publisher }) {
   const domain = PUBLISHER_DOMAINS[publisher];
   const favicon = domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=16` : null;

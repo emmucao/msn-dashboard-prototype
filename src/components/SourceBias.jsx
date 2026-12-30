@@ -1,85 +1,152 @@
 import { useState } from "react";
-import { sourceGroups, articlesReadTotal } from "../data";
-import SourceBreakdown from "./SourceBreakdown";
+import { Info } from "lucide-react";
+import { sourceGroups, articlesReadTotal, outletCount, averageLean, readingPeriod } from "../data";
+import { PublisherIcon } from "./PublisherBadge";
+import SourceBreakdown, { SplitBar } from "./SourceBreakdown";
 
-export default function SourceBias() {
-  const [open, setOpen] = useState(false);
-  // Average lean of all articles read: 0 = all left, 0.5 = balanced, 1 = all right
-  const lean = sourceGroups.reduce((sum, g) => sum + g.lean * g.articles, 0) / articlesReadTotal;
-  const dotAngle = Math.PI - lean * Math.PI;
-  const dotX = 80 + 64 * Math.cos(dotAngle);
-  const dotY = 82 - 64 * Math.sin(dotAngle);
+const ARC = { cx: 130, cy: 122, r: 104, width: 20 };
+const ARC_PATH = `M${ARC.cx - ARC.r} ${ARC.cy} A${ARC.r} ${ARC.r} 0 0 1 ${ARC.cx + ARC.r} ${ARC.cy}`;
+// Colors at even steps along the arc, from the left end to the right end
+const ARC_COLORS = ["#2f63ea", "#5f8ff2", "#9dbbf3", "#c3c7ce", "#f4ab9f", "#ee7566", "#e5483d"];
+const MAX_ICONS = 3;
 
+// Where a lean from -1 to 1 falls on the arc
+const arcPoint = (lean) => {
+  const angle = Math.PI * (1 - (lean + 1) / 2);
+  return { x: ARC.cx + ARC.r * Math.cos(angle), y: ARC.cy - ARC.r * Math.sin(angle) };
+};
+
+function describe(lean) {
+  const side = lean < 0 ? "left" : "right";
+  const size = Math.abs(lean);
+  if (size < 0.1) return "Near the center";
+  if (size < 0.35) return `Leans slightly ${side}`;
+  return `Leans ${side}`;
+}
+
+const summary = describe(averageLean);
+const marker = arcPoint(averageLean);
+const markerColor = Math.abs(averageLean) < 0.1 ? "#8a8f98" : ARC_COLORS[averageLean < 0 ? 0 : ARC_COLORS.length - 1];
+
+// A group made up entirely of one in-between rating is worth pointing out
+const milderGroups = sourceGroups.filter(g =>
+  g.outlets.every(o => o.rating === g.outlets[0].rating) && g.outlets[0].rating.startsWith("Lean"));
+
+function Arc() {
   return (
-    <div className="card" style={s.card}>
-      <div style={s.header}>
-        <div style={s.title}>Source Political Diversity</div>
-        <div style={s.subtitle}>Political leaning of the {articlesReadTotal} articles you've read</div>
-      </div>
-
-      <div style={s.gaugeWrap}>
-        <svg style={s.gauge} viewBox="0 0 160 106" xmlns="http://www.w3.org/2000/svg">
+    <div className="bias-gauge">
+      <div className="bias-arc">
+        <svg viewBox="0 4 260 132" aria-hidden="true">
           <defs>
-            <linearGradient id="biasGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#0a4a8a" />
-              <stop offset="50%" stopColor="#888888" />
-              <stop offset="100%" stopColor="#9e2218" />
+            {/* Stops follow the curve, so each color lands at its step along the arc */}
+            <linearGradient id="bias-gradient" gradientUnits="userSpaceOnUse" x1={ARC.cx - ARC.r} y1="0" x2={ARC.cx + ARC.r} y2="0">
+              {ARC_COLORS.map((color, i) => (
+                <stop key={color} offset={(arcPoint((i / (ARC_COLORS.length - 1)) * 2 - 1).x - (ARC.cx - ARC.r)) / (2 * ARC.r)} stopColor={color} />
+              ))}
             </linearGradient>
-            <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
-              <feGaussianBlur stdDeviation="3.5" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
+            <filter id="bias-sheen" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" /></filter>
+            <mask id="bias-mask"><path d={ARC_PATH} fill="none" stroke="#fff" strokeWidth={ARC.width} strokeLinecap="round" /></mask>
           </defs>
-          <path d="M16 82 A64 64 0 0 1 144 82" fill="none" stroke="#eee" strokeWidth="10" strokeLinecap="round" />
-          <path d="M16 82 A64 64 0 0 1 144 82" fill="none" stroke="url(#biasGrad)" strokeWidth="10" strokeLinecap="round" />
-          {/* glowing dot on arc */}
-          <circle cx={dotX} cy={dotY} r="7" fill="white" opacity="0.5" filter="url(#glow)" />
-          <circle cx={dotX} cy={dotY} r="5" fill="white" filter="url(#glow)" />
-          <circle cx={dotX} cy={dotY} r="3" fill="white" />
-          <text x="16" y="102" textAnchor="middle" style={s.endLabel}>Left</text>
-          <text x="144" y="102" textAnchor="middle" style={s.endLabel}>Right</text>
+          <path d={ARC_PATH} fill="none" stroke="url(#bias-gradient)" strokeWidth={ARC.width} strokeLinecap="round" />
+          <g mask="url(#bias-mask)">
+            <path className="bias-sheen" d={ARC_PATH} pathLength="100" fill="none" stroke="#fff" strokeWidth={ARC.width} strokeLinecap="round" filter="url(#bias-sheen)" />
+          </g>
+          <g transform={`translate(${marker.x} ${marker.y})`}>
+            <g className="bias-marker">
+              <circle r="14" fill="#fff" />
+              <circle r="8.5" fill={markerColor} />
+            </g>
+          </g>
         </svg>
       </div>
-
-      <div style={s.rows}>
-        {sourceGroups.map(g => (
-          <div key={g.label} style={s.row}>
-            <div style={{ ...s.rowDot, background: g.color }} />
-            <div style={s.rowLabel}>{g.label}</div>
-            <div style={s.rowBar}>
-              <div style={{ ...s.rowFill, width: `${(g.articles / articlesReadTotal) * 100}%`, background: g.color }} />
-            </div>
-            <div style={s.rowVal}>{g.articles}</div>
-          </div>
-        ))}
+      <div className="bias-result">
+        <strong>{summary}</strong>
+        <span>Your average</span>
       </div>
-
-      <button style={s.link} aria-haspopup="dialog" onClick={() => setOpen(true)}>
-        View a breakdown of your sources <span style={s.arrow}>→</span>
-      </button>
-      {open && <SourceBreakdown onClose={() => setOpen(false)} />}
+      <div className="bias-ends" aria-hidden="true"><span>Left</span><span>Right</span></div>
     </div>
   );
 }
 
-const s = {
-  card: { padding: "16px 18px", display: "flex", flexDirection: "column" },
-  header: { marginBottom: 8 },
-  title: { fontSize: 14, fontWeight: 600, color: "#1a1a1a" },
-  subtitle: { fontSize: 12, color: "#707070", marginTop: 2 },
-  gaugeWrap: { display: "flex", justifyContent: "center", alignItems: "center", flex: 1, margin: "4px 0 8px" },
-  gauge: { width: "100%", maxWidth: 230, height: "auto" },
-  endLabel: { fontSize: 9, fill: "#666" },
-  rows: { display: "flex", flexDirection: "column", gap: 10 },
-  row: { display: "flex", alignItems: "center", gap: 7 },
-  rowDot: { width: 8, height: 8, borderRadius: "50%", flexShrink: 0 },
-  rowLabel: { fontSize: 12, color: "#555", width: 36 },
-  rowBar: { flex: 1, height: 4, background: "#eef1e7", borderRadius: 2, overflow: "hidden" },
-  rowFill: { height: "100%", borderRadius: 2 },
-  rowVal: { fontSize: 12, color: "#666", width: 28, textAlign: "right" },
-  link: { alignSelf: "flex-start", background: "none", border: "none", padding: "10px 0 0", fontSize: 12.5, fontFamily: "inherit", color: "#1f55d6", textAlign: "left", cursor: "pointer" },
-  arrow: { fontSize: 13 },
-};
+function Group({ group, onOpen, onPoint }) {
+  const { outlets } = group;
+  const shown = outlets.length > MAX_ICONS ? outlets.slice(0, MAX_ICONS - 1) : outlets;
+  const rest = outlets.length - shown.length;
+  return (
+    <button
+      className={`bias-group lean-${group.id}`}
+      aria-haspopup="dialog"
+      aria-label={`${group.label}: ${group.percent}%, ${group.articles} articles from ${outlets.length} outlets. Show these outlets`}
+      onClick={() => onOpen(group.id)}
+      onPointerEnter={e => e.pointerType !== "touch" && onPoint(group.id)}
+      onPointerLeave={() => onPoint(null)}
+      onFocus={e => e.target.matches(":focus-visible") && onPoint(group.id)}
+      onBlur={() => onPoint(null)}
+    >
+      <span className="bias-label"><i className="lean-key" />{group.label}</span>
+      <span className="bias-percent">{group.percent}%</span>
+      <span className="bias-count">{group.articles}<span> articles</span></span>
+      <span className="bias-icons">
+        {shown.map(o => <PublisherIcon key={o.name} publisher={o.name} />)}
+        {rest > 0 && <span>+{rest}</span>}
+      </span>
+    </button>
+  );
+}
+
+export default function SourceBias() {
+  const [explaining, setExplaining] = useState(false);
+  const [pointed, setPointed] = useState(null);
+  // null while closed; `group` is the group to open at, if one was picked
+  const [breakdown, setBreakdown] = useState(null);
+  const open = (group = null) => { setPointed(null); setBreakdown({ group }); };
+
+  return (
+    <section
+      className="card bias"
+      aria-labelledby="bias-title"
+      onKeyDown={e => { if (e.key === "Escape" && explaining && !breakdown) { setExplaining(false); e.currentTarget.querySelector(".bias-info").focus(); } }}
+    >
+      <div className="bias-head">
+        <h2 id="bias-title" className="bias-title">Source Political Diversity</h2>
+        <button className="bias-info" aria-label="How this is measured" title="How this is measured" aria-expanded={explaining} aria-controls="bias-explain" onClick={() => setExplaining(!explaining)}>
+          <Info size={17} />
+        </button>
+      </div>
+      <div className="bias-sub">{articlesReadTotal} articles from {outletCount} outlets in the {readingPeriod}</div>
+
+      {/* Both views share one cell, so switching between them keeps the card's height */}
+      <div className="bias-body">
+        <div className="bias-chart" inert={explaining}>
+          <Arc />
+          <SplitBar active={pointed} />
+          <div className="bias-groups">
+            {sourceGroups.map(g => <Group key={g.id} group={g} onOpen={open} onPoint={setPointed} />)}
+          </div>
+        </div>
+        <div className="bias-explain" id="bias-explain" inert={!explaining}>
+          <div className="bias-explain-in">
+            <div><b>What we counted</b>{articlesReadTotal} articles from the {readingPeriod}.</div>
+            <div>
+              <b>Who rates the outlets</b>
+              <a href="https://www.allsides.com/media-bias/ratings" target="_blank" rel="noreferrer">AllSides Media Bias Ratings</a>. Ratings apply to whole outlets.
+            </div>
+            <div><b>How your average works</b>We average all your articles. Lean Left and Lean Right count half as much as Left and Right.</div>
+            {milderGroups.map(g => (
+              <div key={g.id}><b>Worth knowing</b>All {g.articles} {g.label} articles are from {g.outlets[0].rating} outlets.</div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="bias-foot">
+        <button className="soft-btn" aria-haspopup="dialog" onClick={() => open()}>
+          See all {outletCount} outlets <span className="arrow" aria-hidden="true">→</span>
+        </button>
+        <span className="bias-credit">Ratings by AllSides</span>
+      </div>
+
+      {breakdown && <SourceBreakdown group={breakdown.group} onClose={() => setBreakdown(null)} />}
+    </section>
+  );
+}

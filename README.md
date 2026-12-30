@@ -34,7 +34,7 @@ Greets the user by name and offers four articles as slanted photo tiles. Hoverin
 An interactive Leaflet world map with dual-ring story bubbles sized by article count per region. Clicking a bubble opens a modal panel listing real articles from that location — each with a publisher badge and external link — turning geography into a navigation tool.
 
 ### Source Political Diversity
-A left-to-right gradient arc visualizing the political lean of the articles the user has read, with a glowing dot indicating current skew and a bar breakdown of left, center, and right article counts. "View a breakdown of your sources" opens a panel listing the outlets in each group with their article counts. Outlet leanings are [AllSides Media Bias Ratings](https://www.allsides.com/media-bias/ratings); the article counts are sample data. Designed to give readers transparency rather than leaving algorithmic bias invisible.
+A left-to-right gradient arc shows the average political lean of the articles read in the last 3 months, with the result in words ("Leans slightly left"). Left and Right ratings count fully and Lean Left and Lean Right count half. A slanted split bar and three groups give each side's share, article count and most-read outlets. Choosing a group opens the breakdown panel at that group, and "See all 13 outlets" opens the whole panel. The info button explains how the average is measured. Outlet leanings are [AllSides Media Bias Ratings](https://www.allsides.com/media-bias/ratings); the article counts and the 3-month period are sample data. Designed to give readers transparency rather than leaving algorithmic bias invisible.
 
 ### Collections and Your Stats
 One card at the top of the dashboard, with tabs to switch between them. Collections are saved-article folders: each shows an article count and a date, with "+ 5 more collections" and "+ Add new collection". Your Stats shows articles read this week, articles shared this week, and a bar chart of weekly reading. The same collections are also on the Saved tab.
@@ -116,8 +116,8 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
     - `MoodCards.jsx` — Cheer Me Up / Feeling Lucky discovery cards
     - `Collections.jsx` — Saved collections
     - `YourStats.jsx` — This week's reading and the weekly chart
-    - `SourceBias.jsx` — Source political diversity arc visualization
-    - `SourceBreakdown.jsx` — Panel listing outlets by political leaning
+    - `SourceBias.jsx` — Source political diversity arc, group shares and explanation
+    - `SourceBreakdown.jsx` — Panel listing outlets by political leaning, and the shared split bar
     - `GlobalMap.jsx` — Interactive world news map with article panel
     - `ChatBar.jsx` — News chat footer
     - `PublisherBadge.jsx` — Shared favicon + publisher name badge used across cards
