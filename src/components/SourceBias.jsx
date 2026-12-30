@@ -3,12 +3,13 @@ import { Info } from "lucide-react";
 import { sourceGroups, articlesReadTotal, outletCount, averageLean, readingPeriod } from "../data";
 import { PublisherIcon } from "./PublisherBadge";
 import SourceBreakdown, { SplitBar } from "./SourceBreakdown";
-import Grain from "./Grain";
 
 const ARC = { cx: 130, cy: 122, r: 104, width: 20 };
 const ARC_PATH = `M${ARC.cx - ARC.r} ${ARC.cy} A${ARC.r} ${ARC.r} 0 0 1 ${ARC.cx + ARC.r} ${ARC.cy}`;
-// Colors at even steps along the arc, from the left end to the right end
-const ARC_COLORS = ["#5b7f9a", "#7f9eb5", "#aabcc8", "#cfc6b5", "#e2b9a5", "#cf8c73", "#b8694f"];
+// An average closer to 0 than this counts as near the center
+const CENTER = 0.1;
+// Where the center and right colors start on the arc. Each runs to the right end and the next covers it, so no seams show.
+const ARC_OVERLAYS = [{ id: "center", from: -CENTER }, { id: "right", from: CENTER }];
 const MAX_ICONS = 3;
 
 // Where a lean from -1 to 1 falls on the arc
@@ -17,17 +18,22 @@ const arcPoint = (lean) => {
   return { x: ARC.cx + ARC.r * Math.cos(angle), y: ARC.cy - ARC.r * Math.sin(angle) };
 };
 
+const arcFrom = (lean) => {
+  const { x, y } = arcPoint(lean);
+  return `M${x} ${y} A${ARC.r} ${ARC.r} 0 0 1 ${ARC.cx + ARC.r} ${ARC.cy}`;
+};
+
 function describe(lean) {
   const side = lean < 0 ? "left" : "right";
   const size = Math.abs(lean);
-  if (size < 0.1) return "Near the center";
+  if (size < CENTER) return "Near the center";
   if (size < 0.35) return `Leans slightly ${side}`;
   return `Leans ${side}`;
 }
 
 const summary = describe(averageLean);
 const marker = arcPoint(averageLean);
-const markerColor = Math.abs(averageLean) < 0.1 ? "#8f8576" : ARC_COLORS[averageLean < 0 ? 0 : ARC_COLORS.length - 1];
+const markerSide = Math.abs(averageLean) < CENTER ? "center" : averageLean < 0 ? "left" : "right";
 
 // A group made up entirely of one in-between rating is worth pointing out
 const milderGroups = sourceGroups.filter(g =>
@@ -39,25 +45,21 @@ function Arc() {
       <div className="bias-arc">
         <svg viewBox="0 4 260 132" aria-hidden="true">
           <defs>
-            {/* Stops follow the curve, so each color lands at its step along the arc */}
-            <linearGradient id="bias-gradient" gradientUnits="userSpaceOnUse" x1={ARC.cx - ARC.r} y1="0" x2={ARC.cx + ARC.r} y2="0">
-              {ARC_COLORS.map((color, i) => (
-                <stop key={color} offset={(arcPoint((i / (ARC_COLORS.length - 1)) * 2 - 1).x - (ARC.cx - ARC.r)) / (2 * ARC.r)} stopColor={color} />
-              ))}
-            </linearGradient>
             <filter id="bias-sheen" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" /></filter>
-            <Grain id="bias-grain" mottle={0.25} grain={0.45} />
             <mask id="bias-mask"><path d={ARC_PATH} fill="none" stroke="#fff" strokeWidth={ARC.width} strokeLinecap="round" /></mask>
           </defs>
-          <path d={ARC_PATH} fill="none" stroke="url(#bias-gradient)" strokeWidth={ARC.width} strokeLinecap="round" />
+          <path className="bias-segment lean-left" d={ARC_PATH} strokeWidth={ARC.width} strokeLinecap="round" />
+          {ARC_OVERLAYS.map(({ id, from }) => (
+            <path key={id} className={`bias-segment lean-${id}`} d={arcFrom(from)} strokeWidth={ARC.width} />
+          ))}
+          <circle className="bias-cap lean-right" cx={ARC.cx + ARC.r} cy={ARC.cy} r={ARC.width / 2} />
           <g mask="url(#bias-mask)">
-            <rect width="260" height="140" filter="url(#bias-grain)" />
             <path className="bias-sheen" d={ARC_PATH} pathLength="100" fill="none" stroke="#fff" strokeWidth={ARC.width} strokeLinecap="round" filter="url(#bias-sheen)" />
           </g>
           <g transform={`translate(${marker.x} ${marker.y})`}>
             <g className="bias-marker">
-              <circle r="14" fill="#fffefb" />
-              <circle r="8.5" fill={markerColor} />
+              <circle r="14" fill="#fff" />
+              <circle className={`bias-dot lean-${markerSide}`} r="8.5" />
             </g>
           </g>
         </svg>

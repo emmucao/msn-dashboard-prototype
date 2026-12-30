@@ -37,12 +37,12 @@ export default function ChatBar() {
 
 const s = {
   bar: { flexShrink: 0 },
-  inner: { background: "#fffefb", border: "1px solid #dcd3c2", borderRadius: 26, padding: "12px 18px 10px", boxShadow: "0 2px 10px rgba(74,58,40,.06)", width: "100%", maxWidth: 860, margin: "0 auto" },
+  inner: { background: "#fff", border: "1px solid #cfd5c4", borderRadius: 26, padding: "12px 18px 10px", boxShadow: "0 2px 10px rgba(74,58,40,.06)", width: "100%", maxWidth: 860, margin: "0 auto" },
   inputRow: { display: "flex", alignItems: "center", gap: 8, marginBottom: 8 },
   input: { flex: 1, background: "none", border: "none", outline: "none", minWidth: 0, fontFamily: "inherit", color: "#3a332e" },
   sendBtn: { width: 28, height: 28, borderRadius: "50%", background: "#4a413b", border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 },
   actions: { display: "flex", alignItems: "center", gap: 7 },
-  iconBtn: { width: 28, height: 28, borderRadius: "50%", background: "#f6f2ea", border: "1px solid #e2dbcc", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" },
-  modelBtn: { background: "#f6f2ea", border: "1px solid #e2dbcc", borderRadius: 20, padding: "4px 11px", fontSize: 13, color: "#5d524b", cursor: "pointer", display: "flex", alignItems: "center", gap: 4, fontFamily: "inherit" },
+  iconBtn: { width: 28, height: 28, borderRadius: "50%", background: "#f6f8f1", border: "1px solid #ddd", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" },
+  modelBtn: { background: "#f6f8f1", border: "1px solid #ddd", borderRadius: 20, padding: "4px 11px", fontSize: 13, color: "#5d524b", cursor: "pointer", display: "flex", alignItems: "center", gap: 4, fontFamily: "inherit" },
   spacer: { flex: 1 },
 };
