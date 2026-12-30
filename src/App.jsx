@@ -47,14 +47,14 @@ export default function App() {
               <>
                 <div className="reading-row">
                   <WelcomeCard />
+                  <Headlines />
                   <LibraryCard />
-                  <SourceBias />
                 </div>
 
                 <TopTopics />
 
                 <div className="bottom-row">
-                  <Headlines />
+                  <SourceBias />
                   <MoodCards />
                   <div className="map-col">
                     <GlobalMap />

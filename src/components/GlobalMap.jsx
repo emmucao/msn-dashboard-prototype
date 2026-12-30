@@ -51,7 +51,7 @@ export default function GlobalMap() {
         <div style={s.title}>Global View</div>
         <div style={s.meta}>(+5) more regions this month</div>
       </div>
-      <div style={s.mapWrap}>
+      <div className="map-wrap" style={s.mapWrap}>
         <div style={s.mapDesc}>Explore articles across regions</div>
         <div className="map-inner" style={s.mapInner}>
           <MapContainer
