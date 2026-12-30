@@ -28,7 +28,7 @@ A ranking message ("You're in the top 5% of business readers"), a strip of 20 ti
 Real articles from major news outlets. Each headline links directly to the source article and displays the publisher name alongside a favicon via the shared `PublisherBadge` component for instant recognition. The **Today** tab shows these headlines together with the Business and Money briefings already titled as today's stories. The **Saved** tab shows the saved collections. **For you** is the main dashboard.
 
 ### Welcome Card
-Greets the user by name and offers four articles as slanted photo tiles. Hovering a tile at the back rotates it to the front, and the text below changes to that article's title and source. Tiles also work with a keyboard (Enter brings a tile forward, Enter again opens it) and by touch (tap once to bring forward, tap again to open). Until a card is used, its back tiles now and then bounce toward the front to show they can be brought forward, and small dots count its articles. With reduced motion on, nothing bounces and tiles switch without moving.
+Greets the user by name and offers four articles as slanted photo tiles. Hovering a tile at the back rotates it to the front, and the text below changes to that article's title and source. Tiles also work with a keyboard (Enter brings a tile forward, Enter again opens it) and by touch (tap once to bring forward, tap again to open). The four articles take turns in front on their own, one every 5 seconds. Rotation pauses while the pointer or keyboard focus is in the card, waits 10 seconds after someone picks or opens an article, and stops while the card is off screen. Small dots count the articles. In the Money and Sports cards, the back tile now and then bounces toward the front until the card is used. With reduced motion on, nothing rotates or bounces and tiles switch without moving.
 
 ### Global News Map
 An interactive Leaflet world map with dual-ring story bubbles sized by article count per region. Clicking a bubble opens a modal panel listing real articles from that location — each with a publisher badge and external link — turning geography into a navigation tool.
@@ -100,6 +100,7 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
   - `data.js` — Mock data (articles, collections, map markers, reading history by outlet)
   - `idleHints.js` — Timing of the idle bounces: one card at a time, paused during use, stops after four rounds
   - `index.css` — Global styles, hover motion and responsive layout
+  - `useAutoRotate.js` — Timing and pausing of the Welcome card's automatic rotation
   - `useSeen.js` — Detects when a card first scrolls into view
   - `components/`
     - `Sidebar.jsx` — Copilot sidebar with projects, recents, and signed-in user footer

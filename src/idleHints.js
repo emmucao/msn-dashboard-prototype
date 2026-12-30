@@ -64,13 +64,14 @@ function settle(card) {
 
 // Runs `play` now and then while the card around `ref` is on screen and nobody is using it.
 // `play` starts animations with the id "hint" that change only translate, rotate or scale.
-// Returns a function that ends the hints for good.
-export function useIdleHint(ref, play) {
+// Returns a function that ends the hints for good. With `enabled` false, the card never hints.
+export function useIdleHint(ref, play, enabled = true) {
   const hint = useRef(null);
   const latest = useRef(play);
   useEffect(() => { latest.current = play; });
 
   useEffect(() => {
+    if (!enabled) return;
     const card = ref.current.closest(".card");
     const h = hint.current = { card, play: () => latest.current(), rounds: ROUNDS, due: 0, visible: false, hovered: false, used: false };
     const wait = (ms) => { h.due = Math.max(h.due, performance.now() + ms); };
@@ -96,7 +97,7 @@ export function useIdleHint(ref, play) {
       card.removeEventListener("focusin", focus);
       card.removeEventListener("focusout", blur);
     };
-  }, [ref]);
+  }, [ref, enabled]);
 
-  return () => { hint.current.used = true; };
+  return () => { if (hint.current) hint.current.used = true; };
 }

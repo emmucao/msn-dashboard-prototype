@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import PublisherBadge from "./PublisherBadge";
 import { useSeen } from "../useSeen";
 import { useIdleHint } from "../idleHints";
+import { useAutoRotate } from "../useAutoRotate";
 
 const SKEW = Math.tan((14 * Math.PI) / 180);
 const HOVER_DELAY = 90;
@@ -61,11 +62,13 @@ function orbit(from, to, grow, size) {
   };
 }
 
-export default function ArticleTiles({ articles, layout }) {
+// With `autoRotate`, the articles take turns in front on their own, and the card has no idle bounce.
+export default function ArticleTiles({ articles, layout, autoRotate = false }) {
   const { height, tile, slots } = LAYOUTS[layout];
   // order[slot] is the article sitting in that slot
   const [order, setOrder] = useState(() => articles.map((_, i) => i));
   const [areaRef, seen] = useSeen();
+  const [turnedItself, setTurnedItself] = useState(autoRotate);
   const tiles = useRef([]);
   const before = useRef(null);
   const hover = useRef({ timer: 0, slot: -1, restingSlot: -1, x: NaN, y: NaN, type: "mouse" });
@@ -82,10 +85,9 @@ export default function ArticleTiles({ articles, layout }) {
       const frames = HINT_STEPS.map(([offset, t]) => ({ offset, translate: at(t).translate, scale: at(t).scale, easing: "ease-in-out" }));
       el.animate(frames, { id: "hint", duration: HINT_MS, delay: i * HINT_STAGGER });
     });
-  });
+  }, !autoRotate);
 
-  const bringForward = (article, fromSlot = -1) => {
-    endHints();
+  const swapIn = (article, fromSlot = -1) => {
     before.current = tiles.current.map(readPose);
     // Animations started here have ids; the CSS ones don't
     tiles.current.forEach(el => el.getAnimations().filter(a => a.id).forEach(a => a.cancel()));
@@ -96,6 +98,18 @@ export default function ArticleTiles({ articles, layout }) {
       [next[0], next[slot]] = [next[slot], next[0]];
       return next;
     });
+  };
+
+  const holdRotation = useAutoRotate(areaRef, autoRotate, () => {
+    setTurnedItself(true);
+    swapIn((order[0] + 1) % articles.length);
+  });
+
+  const bringForward = (article, fromSlot = -1) => {
+    endHints();
+    holdRotation();
+    setTurnedItself(false);
+    swapIn(article, fromSlot);
   };
 
   useLayoutEffect(() => {
@@ -161,7 +175,8 @@ export default function ArticleTiles({ articles, layout }) {
   };
 
   return (
-    <div className={`article-tiles ${layout}`}>
+    // Screen readers hear manual turns only, so the live region turns on once someone engages
+    <div className={`article-tiles ${layout}`} onFocus={() => setTurnedItself(false)} onPointerDown={() => setTurnedItself(false)}>
       <div
         ref={areaRef}
         className={`tile-area${seen ? " seen" : ""}`}
@@ -194,7 +209,7 @@ export default function ArticleTiles({ articles, layout }) {
         </div>
       </div>
 
-      <a className="tile-story" href={front.url} target="_blank" rel="noreferrer" title={front.title} aria-live="polite">
+      <a className="tile-story" href={front.url} target="_blank" rel="noreferrer" title={front.title} aria-live={turnedItself ? "off" : "polite"}>
         <span key={front.url} className="tile-story-in">
           <span className="tile-title">{front.title}</span>
           <span className="tile-meta">
