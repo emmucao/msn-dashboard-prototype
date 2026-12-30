@@ -36,8 +36,8 @@ An interactive Leaflet world map with dual-ring story bubbles sized by article c
 ### Source Political Diversity
 A continuous left-to-right gradient arc shows the average political lean of the articles read in the last 3 months, with the result in words ("Leans slightly left"). Left and Right ratings count fully and Lean Left and Lean Right count half. A slanted split bar and three groups give each side's share, article count and most-read outlets. Choosing a group opens the breakdown panel at that group, and "See all 13 outlets" opens the whole panel. The info button explains how the average is measured. Outlet leanings are [AllSides Media Bias Ratings](https://www.allsides.com/media-bias/ratings); the article counts and the 3-month period are sample data. Designed to give readers transparency rather than leaving algorithmic bias invisible.
 
-### Collections and Your Stats
-One card at the top right of the dashboard, with tabs to switch between them. Collections are saved-article folders: each shows an article count and a date, with "+ 5 more collections" and "+ Add new collection". Your Stats shows articles read this week, articles shared this week, and a bar chart of weekly reading. The same collections are also on the Saved tab.
+### Your Stats and Collections
+The Your Stats card at the top right of the dashboard shows articles read this week, articles shared this week, and a bar chart of weekly reading. Collections live only in the **Saved** tab. They are saved-article folders: each shows an article count and a date, with "+ 5 more collections" and "+ Add new collection".
 
 ### Mood-Based Discovery
 Two compact cards, Cheer Me Up and Feeling Lucky, beside Source Political Diversity. The smiling tile and the die wiggle now and then, and animate fully on hover. Each click opens a randomly selected article from a curated pool.
@@ -107,7 +107,6 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
     - `NewsHeader.jsx` — For you, Today and Saved tabs, search and preferences
     - `TodayView.jsx` — Top headlines and today's briefings
     - `SavedView.jsx` — Saved collections
-    - `LibraryCard.jsx` — Collections and Your Stats tabs
     - `NotBuilt.jsx` — Page shown for Copilot areas outside this prototype
     - `ArticleTiles.jsx` — Slanted article tiles that rotate to the front
     - `TopTopics.jsx` — Business ranking and briefing, with Money and Sports tiles

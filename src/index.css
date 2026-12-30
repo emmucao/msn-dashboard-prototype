@@ -370,8 +370,7 @@ a { color: inherit; text-decoration: none; }
 
 @media (min-width: 1024px) and (max-width: 1240px) {
   .reading-row { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(210px, 1fr); }
-  .reading-row .headlines-card { padding: 12px 13px; }
-  .reading-row .library { padding: 12px; }
+  .reading-row :is(.headlines-card, .stats-card) { padding: 12px 13px; }
   .bottom-row { grid-template-columns: minmax(270px, 1.3fr) minmax(0, 0.7fr) minmax(0, 1.4fr); }
 }
 
@@ -444,15 +443,10 @@ a { color: inherit; text-decoration: none; }
   .mood::before { content: "↗" / ""; position: absolute; top: 12px; right: 14px; font-size: 16px; color: var(--accent); }
 }
 
-/* Stats and collections share one card */
-.library { padding: 12px 14px; display: flex; flex-direction: column; min-width: 0; container-type: inline-size; }
-.library-tabs { display: flex; gap: 2px; margin-bottom: 8px; }
-.library-tab { flex: 1; padding: 6px 6px; border-radius: 10px; font-size: 12.5px; color: #4a413b; }
-.library-tab:hover { background: #eef1e7; }
-.library-tab[aria-selected="true"] { background: var(--dark); color: var(--on-dark); font-weight: 600; }
-.library-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+/* Your Stats */
+.stats-card { padding: 14px 16px; display: flex; flex-direction: column; min-width: 0; container-type: inline-size; }
 .stats-body { display: flex; flex-direction: column; gap: 8px; flex: 1; }
-.stats-delta { font-size: 12.5px; color: var(--positive); font-weight: 500; }
+.stats-delta { margin-top: -4px; font-size: 12.5px; color: var(--positive); font-weight: 500; }
 .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .stat-box { background: var(--surface); border-radius: 10px; padding: 7px 8px; display: flex; align-items: center; gap: 8px; }
 .stat-icon { width: 26px; height: 26px; border-radius: 7px; background: #e1e9ee; color: #3f5f73; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -475,19 +469,15 @@ a { color: inherit; text-decoration: none; }
 .coll-more, .coll-add { font-size: 12px; text-align: center; padding: 7px 0 2px; border-top: 1px solid #eef0e8; }
 .coll-more { color: var(--accent); margin-top: 2px; }
 .coll-add { color: var(--gray); }
-.library .coll-item { flex: 1 0 auto; }
 @media (min-width: 1024px) {
   .week-chart { min-height: 150px; }
   .bottom-row .bias-gauge { max-width: 236px; }
   @container (min-width: 285px) {
-    .library-tab { font-size: 13.5px; padding: 7px 6px; }
     .stats-body { gap: 10px; }
     .stat-box { padding: 9px 8px; gap: 7px; border-radius: 13px; }
     .stat-val { font-size: 20px; }
     .week-chart { gap: 8px; }
     .week-val, .week-name { font-size: 12px; }
-    .library .coll-name { font-size: 13.5px; }
-    .library :is(.coll-count, .coll-date) { font-size: 12px; }
   }
   @container (max-width: 284px) {
     .stats-grid { grid-template-columns: minmax(0, 1fr); }
