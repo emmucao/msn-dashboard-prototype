@@ -61,11 +61,40 @@ export const collections = [
   { id: 6, name: "Health & Medicine", topic: "Science", count: 7, date: "Mar 31, 2026" },
 ];
 
-export const biasData = {
-  left: { sources: 145, lean: "Left-leaning" },
-  center: { sources: 78, lean: "Center" },
-  right: { sources: 22, lean: "Right-leaning" },
-};
+// Sample reading history: articles read per outlet. Ratings are AllSides Media Bias Ratings,
+// checked December 2026 at allsides.com/media-bias/ratings. `lean` places a group on the arc.
+export const sourceGroups = [
+  {
+    label: "Left", lean: 0, color: "#0a4a8a",
+    outlets: [
+      { name: "The New York Times", articles: 37, rating: "Lean Left" },
+      { name: "NPR", articles: 32, rating: "Lean Left" },
+      { name: "CNN", articles: 28, rating: "Lean Left" },
+      { name: "CBS News", articles: 26, rating: "Lean Left" },
+      { name: "Associated Press", articles: 14, rating: "Lean Left" },
+      { name: "ESPN", articles: 8, rating: "Lean Left" },
+    ],
+  },
+  {
+    label: "Center", lean: 0.5, color: "#888888",
+    outlets: [
+      { name: "Reuters", articles: 29, rating: "Center" },
+      { name: "BBC News", articles: 22, rating: "Center" },
+      { name: "Financial Times", articles: 16, rating: "Center" },
+      { name: "Nature", articles: 11, rating: "Center" },
+    ],
+  },
+  {
+    label: "Right", lean: 1, color: "#9e2218",
+    outlets: [
+      { name: "New York Post", articles: 9, rating: "Right" },
+      { name: "Fox News", articles: 8, rating: "Right" },
+      { name: "Washington Times", articles: 5, rating: "Lean Right" },
+    ],
+  },
+].map(g => ({ ...g, articles: g.outlets.reduce((n, o) => n + o.articles, 0) }));
+
+export const articlesReadTotal = sourceGroups.reduce((n, g) => n + g.articles, 0);
 
 export const statsData = {
   articlesReadThisWeek: 247,

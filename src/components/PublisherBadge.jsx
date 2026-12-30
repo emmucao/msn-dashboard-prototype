@@ -1,5 +1,9 @@
 const PUBLISHER_DOMAINS = {
   "BBC News":                 "bbc.co.uk",
+  "The New York Times":       "nytimes.com",
+  "Fox News":                 "foxnews.com",
+  "New York Post":            "nypost.com",
+  "Washington Times":         "washingtontimes.com",
   "Associated Press":         "apnews.com",
   "Reuters":                  "reuters.com",
   "CNN":                      "cnn.com",

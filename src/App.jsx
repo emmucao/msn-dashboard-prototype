@@ -6,6 +6,7 @@ import WelcomeCard from "./components/WelcomeCard";
 import Headlines from "./components/Headlines";
 import MoodCards from "./components/MoodCards";
 import Collections from "./components/Collections";
+import YourStats from "./components/YourStats";
 import SourceBias from "./components/SourceBias";
 import GlobalMap from "./components/GlobalMap";
 import ChatBar from "./components/ChatBar";
@@ -35,32 +36,28 @@ export default function App() {
         <TopBar menuOpen={menuOpen} onOpenMenu={() => setMenuOpen(true)} />
 
         <div className="content" style={s.content}>
-          {/* Row 1 — topic stats */}
-          <TopTopics />
-
-          {/* Row 2 — welcome + headlines */}
-          <div className="mid-row">
+          {/* Row 1 — how you read: welcome | your stats | source bias */}
+          <div className="reading-row">
             <WelcomeCard />
-            <Headlines />
+            <YourStats />
+            <SourceBias />
           </div>
 
-          {/* Row 3 — mood | collections | source bias + global map */}
-          <div className="bottom-row">
+          {/* Row 2 — topics */}
+          <TopTopics />
 
-            {/* Left: mood (half size) + source bias */}
+          {/* Row 3 — headlines + mood | collections | global map */}
+          <div className="bottom-row">
             <div style={s.leftCol}>
+              <Headlines />
               <MoodCards />
-              <SourceBias />
             </div>
 
-            {/* Center: collections / stats */}
             <Collections />
 
-            {/* Right: global map (bigger) */}
             <div className="map-col" style={s.mapCol}>
               <GlobalMap />
             </div>
-
           </div>
         </div>
 

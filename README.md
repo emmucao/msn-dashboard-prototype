@@ -34,13 +34,13 @@ A hero card that greets the user by name and links to the article they left off 
 An interactive Leaflet world map with dual-ring story bubbles sized by article count per region. Clicking a bubble opens a modal panel listing real articles from that location — each with a publisher badge and external link — turning geography into a navigation tool.
 
 ### Source Political Diversity
-A left-to-right gradient arc visualizing the political lean of the user's sources, with a glowing dot indicating current skew and a bar breakdown of left, center, and right source counts. Designed to give readers transparency rather than leaving algorithmic bias invisible.
+A left-to-right gradient arc visualizing the political lean of the articles the user has read, with a glowing dot indicating current skew and a bar breakdown of left, center, and right article counts. "View a breakdown of your sources" opens a panel listing the outlets in each group with their article counts. Outlet leanings are [AllSides Media Bias Ratings](https://www.allsides.com/media-bias/ratings); the article counts are sample data. Designed to give readers transparency rather than leaving algorithmic bias invisible.
 
 ### Collections
-A saved articles system with folders organized by topic. Users can see article counts and creation dates, browse deeper via a "+ 5 more collections" link, or start a new folder with "+ Add new collection". A tab switch reveals the Your Stats view.
+A saved articles system with folders organized by topic. Users can see article counts and creation dates, browse deeper via a "+ 5 more collections" link, or start a new folder with "+ Add new collection".
 
 ### Your Stats
-A reading metrics panel showing articles read this week, articles shared this week, all-time totals, and a bar chart tracking weekly reading volume across the past month — designed to reward habitual engagement.
+A reading metrics panel at the top of the dashboard showing articles read this week, articles shared this week, all-time totals, and a bar chart tracking weekly reading volume across the past month — designed to reward habitual engagement.
 
 ### Mood-Based Discovery
 Two compact cards — Cheer Me Up and Feeling Lucky — for serendipitous, non-algorithmic news discovery. Each click opens a randomly selected article from a curated pool.
@@ -100,7 +100,7 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 - `src/`
   - `main.jsx` — Entry point
   - `App.jsx` — Root layout and grid
-  - `data.js` — Mock data (articles, collections, map markers, bias data)
+  - `data.js` — Mock data (articles, collections, map markers, reading history by outlet)
   - `index.css` — Global reset and responsive layout
   - `components/`
     - `Sidebar.jsx` — Navigation sidebar with primary nav, topics, recents, and signed-in user footer
@@ -109,8 +109,10 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
     - `WelcomeCard.jsx` — User welcome hero card linking to last-read article
     - `Headlines.jsx` — Top headlines with publisher badges
     - `MoodCards.jsx` — Cheer Me Up / Feeling Lucky discovery cards
-    - `Collections.jsx` — Saved collections and Your Stats tab
+    - `Collections.jsx` — Saved collections
+    - `YourStats.jsx` — Reading totals and weekly chart
     - `SourceBias.jsx` — Source political diversity arc visualization
+    - `SourceBreakdown.jsx` — Panel listing outlets by political leaning
     - `GlobalMap.jsx` — Interactive world news map with article panel
     - `ChatBar.jsx` — MSN News chat footer
     - `PublisherBadge.jsx` — Shared favicon + publisher name badge used across cards
