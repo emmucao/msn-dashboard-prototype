@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Briefcase, Wallet, Trophy, Landmark, Ellipsis, ChevronRight, ChevronDown, X } from "lucide-react";
-import { readingWeeks, readingTopics, allArticles, rankTopics, maxWeekRead, totalRead, averageWeekRead, weekChange } from "../readingActivity";
+import { Briefcase, Wallet, Trophy, Ellipsis, ChevronRight, ChevronDown, X } from "lucide-react";
+import { readingWeeks, readingTopics, allArticles, rankTopics, maxWeekRead, totalRead } from "../readingActivity";
 import PublisherBadge from "./PublisherBadge";
 
-const ICONS = { business: Briefcase, money: Wallet, sports: Trophy, politics: Landmark, other: Ellipsis };
+const ICONS = { business: Briefcase, money: Wallet, sports: Trophy, other: Ellipsis };
 const FIRST_SHOWN = 4;
 const count = (n) => `${n} ${n === 1 ? "article" : "articles"}`;
 
@@ -37,7 +37,7 @@ function ArticleList({ articles }) {
           const body = (
             <>
               <span className="headline-text">{a.title}</span>
-              <span className="activity-meta"><PublisherBadge publisher={a.publisher} /><span>Read {a.readOn}</span></span>
+              <PublisherBadge publisher={a.publisher} />
             </>
           );
           return (
@@ -73,7 +73,6 @@ export default function ReadingActivity({ startWeek, onClose }) {
   const ranked = rankTopics(articles);
   const most = Math.max(...ranked.map(t => t.count));
   const current = ranked.find(t => t.id === picked) || (narrow ? null : ranked[0]);
-  const change = weekChange(week);
 
   const pickWeek = (i, topic) => {
     setWeek(i);
@@ -91,10 +90,7 @@ export default function ReadingActivity({ startWeek, onClose }) {
     >
       <div className="breakdown-panel">
         <div className="breakdown-head">
-          <div>
-            <h2 id="activity-title">Your reading activity</h2>
-            <div className="bias-sub">{count(totalRead)} in the last {readingWeeks.length} weeks</div>
-          </div>
+          <h2 id="activity-title">Reading activity</h2>
           <button className="breakdown-close" aria-label="Close" onClick={() => dialog.current.close()}>
             <X size={16} />
           </button>
@@ -102,25 +98,17 @@ export default function ReadingActivity({ startWeek, onClose }) {
 
         <div className="activity-top">
           <div className="activity-summary">
+            <div className="activity-total" aria-live="polite">
+              {showAll ? totalRead : readingWeeks[week].read} <small>articles</small>
+              <span className="sr-only">{showAll ? ` in the last ${readingWeeks.length} weeks` : ` in the week of ${readingWeeks[week].week}`}</span>
+            </div>
             <div className="activity-range" role="group" aria-label="Time period">
               <button aria-pressed={!showAll} onClick={() => setShowAll(false)}>Week</button>
-              <button aria-pressed={showAll} onClick={() => setShowAll(true)}>All {readingWeeks.length} weeks</button>
-            </div>
-            <div aria-live="polite">
-              <div className="activity-period">{showAll ? `Last ${readingWeeks.length} weeks` : `Week of ${readingWeeks[week].week}`}</div>
-              <div className="activity-total">{showAll ? totalRead : readingWeeks[week].read} <small>articles</small></div>
-              <div className={`activity-change${!showAll && change > 0 ? " up" : ""}`}>
-                {showAll
-                  ? `About ${Math.round(averageWeekRead)} a week`
-                  : change === null ? "Earliest week shown" : `${change > 0 ? "+" : change < 0 ? "−" : ""}${Math.abs(change)}% from the week before`}
-              </div>
+              <button aria-pressed={showAll} onClick={() => setShowAll(true)}>{readingWeeks.length} weeks</button>
             </div>
           </div>
 
           <div className={`activity-chart${pointed ? " pointing" : ""}`} role="group" aria-label="Articles read each week, by topic">
-            <div className="activity-avg" style={{ "--at": averageWeekRead / maxWeekRead }} aria-hidden="true">
-              <span>avg {Math.round(averageWeekRead)}</span>
-            </div>
             {readingWeeks.map((w, i) => (
               <button
                 key={w.week}
@@ -130,7 +118,6 @@ export default function ReadingActivity({ startWeek, onClose }) {
                 onClick={e => pickWeek(i, e.target.dataset.topic)}
               >
                 <span className="activity-plot">
-                  <span className="activity-val">{w.read}</span>
                   <span className="activity-stack" style={{ "--share": w.read / maxWeekRead }}>
                     {readingTopics.map(t => (
                       <i key={t.id} data-topic={t.id} className={`topic-${t.id}${pointed === t.id ? " lit" : ""}`} style={{ flexGrow: w.articles[t.id].length }} />
@@ -185,8 +172,7 @@ export default function ReadingActivity({ startWeek, onClose }) {
           </section>
 
           {!narrow && (
-            <section id="activity-list" className={`topic-${current.id}`} aria-labelledby="activity-list-title">
-              <h3 id="activity-list-title"><i className="activity-key" />{current.label} <small>{count(current.count)}</small></h3>
+            <section id="activity-list" className="activity-side" aria-label={`${current.label} articles`}>
               <ArticleList key={`${current.id}-${showAll ? "all" : week}`} articles={articles[current.id]} />
             </section>
           )}
