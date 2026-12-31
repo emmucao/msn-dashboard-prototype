@@ -103,7 +103,7 @@ export default function GlobalMap() {
                 <div style={s.articleList}>
                   {selected.articles.map((a, i) => (
                     <a key={i} href={a.url} target="_blank" rel="noreferrer" style={s.articleItem}>
-                      <div className="map-article" style={s.articleTitle}>{a.title}</div>
+                      <div style={s.articleTitle}>{a.title}</div>
                       <div style={s.articleBottom}>
                         <PublisherBadge publisher={a.publisher} />
                         <ExternalLink size={10} color="#8a5628" />
@@ -136,6 +136,6 @@ const s = {
   closeBtn: { background: "none", border: "none", cursor: "pointer", display: "flex", alignItems: "center", color: "#6b6056", padding: 0 },
   articleList: { display: "flex", flexDirection: "column", overflowY: "auto" },
   articleItem: { display: "flex", flexDirection: "column", gap: 5, padding: "9px 12px", borderBottom: "1px solid #eef0e8", textDecoration: "none", cursor: "pointer", background: "#fff" },
-  articleTitle: { color: "#3a332e" },
+  articleTitle: { fontSize: 13, color: "#3a332e", lineHeight: 1.4 },
   articleBottom: { display: "flex", alignItems: "center", justifyContent: "space-between" },
 };
