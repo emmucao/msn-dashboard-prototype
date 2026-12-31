@@ -58,7 +58,8 @@ a { color: inherit; text-decoration: none; }
 .page-title { font-size: 34px; line-height: 1.1; font-weight: 400; letter-spacing: -.03em; }
 .reading-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.07fr) minmax(0, 0.91fr); gap: 12px; flex-shrink: 0; align-items: stretch; }
 .topics-grid { display: grid; grid-template-columns: minmax(0, 2.9fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
-.bottom-row { display: grid; grid-template-columns: minmax(250px, 1.25fr) minmax(0, 0.78fr) minmax(0, 1.4fr); gap: 12px; align-items: stretch; }
+/* The extra margin matches the space the "Your top topics" heading takes above the row before */
+.bottom-row { display: grid; grid-template-columns: minmax(250px, 1.25fr) minmax(0, 0.78fr) minmax(0, 1.4fr); gap: 12px; align-items: stretch; margin-top: 36px; }
 .map-col { display: flex; flex-direction: column; min-width: 0; }
 /* The map grows to match the taller card beside it */
 .map-col > .card, .map-wrap { flex: 1; }
