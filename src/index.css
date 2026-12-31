@@ -159,8 +159,10 @@ a { color: inherit; text-decoration: none; }
 .tile-story:hover .tile-title { text-decoration: underline; text-underline-offset: 2px; }
 
 .welcome { padding: var(--pad); display: flex; flex-direction: column; gap: 12px; }
-.welcome-title { font-size: 28px; line-height: 28px; font-weight: 400; letter-spacing: -.03em; }
-.welcome-sub { font-size: 13.5px; color: var(--gray); margin-top: 5px; }
+.welcome-head { container-type: inline-size; }
+/* Shrinks in a narrow card to keep the greeting on one line */
+.welcome-title { font-size: clamp(28px, 12.5cqi, 36px); line-height: 1.05; font-weight: 400; letter-spacing: -.03em; text-wrap: balance; }
+.welcome-sub { font-size: 16.5px; line-height: 1.3; color: var(--gray); margin-top: 6px; }
 
 /* Top topics */
 .topic-label { font-size: 17px; line-height: 20px; }
@@ -419,6 +421,8 @@ a { color: inherit; text-decoration: none; }
   .briefing { gap: 11px; }
   .map-col .map-inner { min-height: 250px; }
   .welcome { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 24px; }
+  /* The greeting may wrap in this narrow column */
+  .welcome-title { font-size: clamp(32px, 12.5cqi, 36px); }
   .welcome .article-tiles { display: contents; }
   .welcome .tile-area { grid-area: 1 / 2 / 3 / 3; max-width: 320px; }
   .welcome .tile-story { grid-area: 2 / 1; align-self: end; }
@@ -443,6 +447,8 @@ a { color: inherit; text-decoration: none; }
   .page-title { font-size: 30px; }
   .reading-row, .bottom-row, .breakdown-groups { grid-template-columns: minmax(0, 1fr); }
   .welcome .tile-area { max-width: 300px; }
+  .welcome-title { font-size: clamp(28px, 12.5cqi, 34px); }
+  .welcome-sub { font-size: 16px; }
   .map-col .map-inner { min-height: 240px; }
   .lead { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
   .claim { margin: 10px 0 14px; }
