@@ -5,7 +5,7 @@ import TopTopics from "./components/TopTopics";
 import WelcomeCard from "./components/WelcomeCard";
 import Headlines from "./components/Headlines";
 import MoodCards from "./components/MoodCards";
-import LibraryCard from "./components/LibraryCard";
+import YourStats from "./components/YourStats";
 import SourceBias from "./components/SourceBias";
 import GlobalMap from "./components/GlobalMap";
 import ChatBar from "./components/ChatBar";
@@ -47,14 +47,14 @@ export default function App() {
               <>
                 <div className="reading-row">
                   <WelcomeCard />
-                  <LibraryCard />
-                  <SourceBias />
+                  <Headlines />
+                  <YourStats />
                 </div>
 
                 <TopTopics />
 
                 <div className="bottom-row">
-                  <Headlines />
+                  <SourceBias />
                   <MoodCards />
                   <div className="map-col">
                     <GlobalMap />

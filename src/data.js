@@ -1,4 +1,6 @@
-export const user = { name: "Mark Johnson", initials: "MJ" };
+import { knownArticles, topicTotal } from "./readingActivity.js";
+
+export const user = { name: "Nate Johnson", initials: "NJ" };
 
 // `tone` is the tile color shown while an article waits behind the front one.
 // `focus` is the CSS object-position that keeps the subject in frame.
@@ -6,29 +8,29 @@ export const user = { name: "Mark Johnson", initials: "MJ" };
 // (front, left, top right, bottom right). x and y are percent of the tile's width and height.
 // A framed photo needs an aspect ratio of about 90:52.
 export const welcomeArticles = [
-  { title: "Stocks Hit Record High", publisher: "The New York Times", url: "https://www.nytimes.com/2026/04/15/business/stocks-record-iran-war.html", image: "https://images.unsplash.com/photo-1606836591695-4d58a73eba1e?q=80&w=800&auto=format&fit=crop", tone: "peach", focus: "62% 50%" },
-  { title: "‘King of the birds’ set to return to England’s skies", publisher: "Positive News", url: "https://www.positive.news/environment/king-of-the-birds-set-to-return-to-englands-skies/", image: "/articles/golden-eagle.webp", tone: "sky" },
-  { title: "Allbirds shares soar on a very 2026 pivot to AI", publisher: "CNN", url: "https://www.cnn.com/2026/04/15/investing/allbirds-pivot-to-ai", image: "/articles/allbirds-store.webp", tone: "plum", frames: [[3, 21, 1.37], [-11, 0, 1], [15, 13, 1.22], [10, 18, 1.33]] },
-  { title: "7-Eleven plans to close 645 stores in North America this year", publisher: "CBS News", url: "https://www.cbsnews.com/news/7-eleven-store-closures-fiscal-year-2026/", image: "/articles/seven-eleven-store.webp", tone: "leaf" },
+  { ...knownArticles.stocks, image: "https://images.unsplash.com/photo-1606836591695-4d58a73eba1e?q=80&w=800&auto=format&fit=crop", tone: "peach", focus: "62% 50%" },
+  { ...knownArticles.eagle, image: "/articles/golden-eagle.webp", tone: "sky" },
+  { ...knownArticles.allbirds, image: "/articles/allbirds-store.webp", tone: "plum", frames: [[3, 21, 1.37], [-11, 0, 1], [15, 13, 1.22], [10, 18, 1.33]] },
+  { ...knownArticles.sevenEleven, image: "/articles/seven-eleven-store.webp", tone: "leaf" },
 ];
 
-const cargoRoutes = { title: "Shippers weigh unusual routes as high air cargo rates, ocean gridlock persist", publisher: "Reuters", url: "https://www.reuters.com/business/energy/shippers-weigh-unusual-routes-high-air-cargo-rates-ocean-gridlock-persist-2026-04-10/", image: "/articles/container-ship.webp" };
-const airlineMerger = { title: "United buying American would be unlike anything ever seen before", publisher: "CNN", url: "https://www.cnn.com/2026/04/15/business/united-american-airline-consolidation", image: "/articles/united-airlines.webp" };
+const cargoRoutes = { ...knownArticles.cargoRoutes, image: "/articles/container-ship.webp" };
+const airlineMerger = { ...knownArticles.airlineMerger, image: "/articles/united-airlines.webp" };
 const ibovespa = { title: "Ibovespa Hits 197K Record Before Hormuz Blockade Rewrites the Script", publisher: "The Rio Times", url: "https://www.riotimesonline.com/ibovespa-197k-record-hormuz-blockade-test/" };
-const fedRates = { title: "Rate setters face ‘double danger’ from Iran war and tariffs, Fed official warns", publisher: "Financial Times", url: "https://www.ft.com/content/345e5dbc-d60a-4c78-a781-63c3b624a451", image: "/articles/federal-reserve.webp" };
-const taxRefunds = { title: "Tax season’s big refunds are smaller than expected", publisher: "NPR", url: "https://www.npr.org/2026/04/15/nx-s1-5785059/tax-refunds-less-than-expected", image: "/articles/twenty-dollar-bills.webp" };
+const fedRates = { ...knownArticles.fedRates, image: "/articles/federal-reserve.webp" };
+const taxRefunds = { ...knownArticles.taxRefunds, image: "/articles/twenty-dollar-bills.webp" };
 
-// Story counts and the reader ranking are sample data. The 85-story total matches the weekly chart in Your Stats.
+// Story counts come from the sample reading history in readingActivity.js, which Your Stats also uses.
 export const topTopics = {
   business: {
     label: "Business",
-    stories: 31,
+    stories: topicTotal("business"),
     articles: [{ ...cargoRoutes, tone: "sky" }, { ...airlineMerger, tone: "blue" }],
     briefing: [cargoRoutes, airlineMerger, ibovespa],
   },
   money: {
     label: "Money",
-    stories: 18,
+    stories: topicTotal("money"),
     articles: [{ ...fedRates, tone: "blue" }, { ...taxRefunds, tone: "leaf" }],
     briefing: [
       fedRates,
@@ -38,10 +40,10 @@ export const topTopics = {
   },
   sports: {
     label: "Sports",
-    stories: 12,
+    stories: topicTotal("sports"),
     articles: [
-      { title: "Warriors rally over Clippers in 4th to advance in play-in", publisher: "ESPN", url: "https://www.espn.com/nba/story/_/id/48500300/warriors-rally-clippers-4th-advance-play-in", image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400&q=80", tone: "plum" },
-      { title: "A last long training run before the Boston Marathon", publisher: "NPR", url: "https://www.npr.org/2026/04/15/nx-s1-5763885/a-last-long-training-run-before-the-boston-marathon", image: "/articles/boston-marathon.webp", tone: "peach" },
+      { ...knownArticles.warriors, image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400&q=80", tone: "plum" },
+      { ...knownArticles.marathon, image: "/articles/boston-marathon.webp", tone: "peach" },
     ],
   },
 };
