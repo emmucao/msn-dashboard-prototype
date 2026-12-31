@@ -140,7 +140,7 @@ a { color: inherit; text-decoration: none; }
 /* Article tiles */
 .article-tiles { display: flex; flex-direction: column; flex: 1; width: 100%; }
 .tile-area { width: 100%; max-width: 330px; margin: auto; container-type: inline-size; }
-.welcome .tile-area { max-width: 440px; }
+.welcome .tile-area { max-width: 350px; }
 .two .tile-area { max-width: 210px; margin: 0 auto; }
 .tile-stage { position: relative; width: 100%; height: 100%; }
 .tile { position: absolute; left: 0; top: 0; overflow: hidden; opacity: 0; transform: skewX(-14deg); transition: transform .45s var(--spring); touch-action: manipulation; box-shadow: 0 2px 8px rgba(74, 58, 40, .14); }
