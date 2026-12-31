@@ -1,6 +1,6 @@
 import { knownArticles, topicTotal } from "./readingActivity.js";
 
-export const user = { name: "Mark Johnson", initials: "MJ" };
+export const user = { name: "Nate Johnson", initials: "NJ" };
 
 // `tone` is the tile color shown while an article waits behind the front one.
 // `focus` is the CSS object-position that keeps the subject in frame.
