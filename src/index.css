@@ -527,8 +527,9 @@ a { color: inherit; text-decoration: none; }
 /* Reading activity panel, opened from Your Stats */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .topic-business { --topic: #6f95b3; --topic-soft: #e6eef3; --topic-ink: #365a72; }
-.topic-money { --topic: #8fb39a; --topic-soft: #e8f0e8; --topic-ink: #3f6247; }
-.topic-sports { --topic: #d9a86c; --topic-soft: #f7ecdc; --topic-ink: #7a4d22; }
+/* Money and Sports take their colors from the Cheer Me Up and Feeling Lucky cards */
+.topic-money { --topic: #f5d692; --topic-soft: #fdf6e3; --topic-ink: #7a5a12; }
+.topic-sports { --topic: #aca4d2; --topic-soft: #eeecf7; --topic-ink: #5a5184; }
 .topic-other { --topic: #cfcbc5; --topic-soft: #f1f0ee; --topic-ink: #6b655e; }
 .activity { width: min(760px, calc(100vw - 28px)); }
 .activity .breakdown-head { align-items: center; }
@@ -564,6 +565,7 @@ a { color: inherit; text-decoration: none; }
 .activity-name { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; font-size: 14.5px; font-weight: 600; color: var(--ink); }
 .activity-track { height: 7px; margin: 0 2px; border-radius: 3px; background: rgba(74, 58, 40, .07); transform: skewX(-14deg); }
 .activity-track i { display: block; height: 100%; border-radius: 3px; background: var(--topic); transition: width .25s var(--ease); }
+.topic-money .activity-topic.on .activity-track { background: var(--card); }
 .activity-topic b { width: 24px; text-align: right; font-size: 16px; font-weight: 600; color: var(--ink); }
 /* Lines the first article up with the first topic */
 .activity-side { padding-top: 38px; }
