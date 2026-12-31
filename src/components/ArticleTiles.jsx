@@ -16,12 +16,12 @@ const HINT_STEPS = [[0, 0], [0.34, 0.15], [0.6, -0.025], [0.8, 0.04], [1, 0]];
 // center x and y, size relative to the front tile, and how far a tile drifts when the card is hovered.
 const LAYOUTS = {
   four: {
-    height: 58, tile: { w: 50, h: 49 },
+    height: 60, tile: { w: 50, h: 48 },
     slots: [
-      { x: 49, y: 29, s: 1, dx: 0, dy: 0 },
-      { x: 16.5, y: 39, s: 0.62, dx: -7, dy: 5 },
-      { x: 83, y: 15, s: 0.6, dx: 7, dy: -5 },
-      { x: 80.5, y: 44.5, s: 0.52, dx: 7, dy: 6 },
+      { x: 50, y: 32, s: 1, dx: 0, dy: 0 },
+      { x: 15, y: 43, s: 0.66, dx: -7, dy: 5 },
+      { x: 85, y: 13, s: 0.64, dx: 7, dy: -5 },
+      { x: 82.5, y: 47, s: 0.56, dx: 7, dy: 6 },
     ],
   },
   two: {
