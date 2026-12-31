@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { topTopics } from "../data";
+import { totalRead } from "../readingActivity";
 import ArticleTiles from "./ArticleTiles";
 import PublisherBadge from "./PublisherBadge";
 
 const RANK_PERCENT = 5;
 const RANK_TILES = 100 / RANK_PERCENT;
-const storiesRead = 85;
 
 function Ranking() {
   return (
@@ -62,7 +62,7 @@ export default function TopTopics() {
 
   const explanation = explaining && (
     <div className="explain" id="why-business">
-      <div><b>What we counted</b>You opened {business.stories} business stories in the last 4 weeks, out of {storiesRead} in total.</div>
+      <div><b>What we counted</b>You opened {business.stories} business stories in the last 4 weeks, out of {totalRead} in total.</div>
       <div><b>Who we compared</b>Other MSN News readers over the same 4 weeks.</div>
       <div><b>What we didn’t use</b>The political leaning of what you read, or anything outside News.</div>
       <div className="explain-actions">

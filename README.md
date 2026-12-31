@@ -37,7 +37,11 @@ An interactive Leaflet world map with dual-ring story bubbles sized by article c
 A continuous left-to-right gradient arc shows the average political lean of the articles read in the last 3 months, with the result in words ("Leans slightly left"). Left and Right ratings count fully and Lean Left and Lean Right count half. A slanted split bar and three groups give each side's share, article count and most-read outlets. Choosing a group opens the breakdown panel at that group, and "See all 13 outlets" opens the whole panel. The info button explains how the average is measured. Outlet leanings are [AllSides Media Bias Ratings](https://www.allsides.com/media-bias/ratings); the article counts and the 3-month period are sample data. Designed to give readers transparency rather than leaving algorithmic bias invisible.
 
 ### Your Stats and Collections
-The Your Stats card at the top right of the dashboard shows articles read this week, articles shared this week, and a bar chart of weekly reading. Collections live only in the **Saved** tab. They are saved-article folders: each shows an article count and a date, with "+ 5 more collections" and "+ Add new collection".
+The Your Stats card at the top right of the dashboard shows articles read this week, articles shared this week, and a bar chart of weekly reading.
+
+Clicking a bar, or "See all reading activity", opens a panel modeled on Apple's Screen Time. Each week's bar is split by topic, with gray Miscellaneous on top and a dashed line for the weekly average. Choosing a week updates the ranked list of most read topics, and choosing a topic or a layer of a bar lists the articles read in it. "All 4 weeks" shows the same totals as Your top topics. The weekly totals and the four-week totals for Business, Money and Sports predate the panel. The Politics and Miscellaneous counts, the weekly split by topic and the reading dates are sample data. Fourteen articles are real ones used elsewhere in the prototype and link out; the rest are made-up headlines without links.
+
+Collections live only in the **Saved** tab. They are saved-article folders: each shows an article count and a date, with "+ 5 more collections" and "+ Add new collection".
 
 ### Mood-Based Discovery
 Two compact cards, Cheer Me Up and Feeling Lucky, beside Source Political Diversity. The smiling tile and the die wiggle now and then, and animate fully on hover. Each click opens a randomly selected article from a curated pool.
@@ -98,6 +102,7 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
   - `main.jsx` — Entry point
   - `App.jsx` — Root layout and grid
   - `data.js` — Mock data (articles, collections, map markers, reading history by outlet)
+  - `readingActivity.js` — Sample articles read per week and topic, shared by Your Stats and Your top topics
   - `idleHints.js` — Timing of the idle bounces: one card at a time, paused during use, stops after four rounds
   - `index.css` — Global styles, hover motion and responsive layout
   - `useAutoRotate.js` — Timing and pausing of the Welcome card's automatic rotation
@@ -115,6 +120,7 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
     - `MoodCards.jsx` — Cheer Me Up / Feeling Lucky discovery cards
     - `Collections.jsx` — Saved collections
     - `YourStats.jsx` — This week's reading and the weekly chart
+    - `ReadingActivity.jsx` — Panel with the chart by topic, most read topics and articles read
     - `SourceBias.jsx` — Source political diversity arc, group shares and explanation
     - `SourceBreakdown.jsx` — Panel listing outlets by political leaning, and the shared split bar
     - `GlobalMap.jsx` — Interactive world news map with article panel
