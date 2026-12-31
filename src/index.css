@@ -50,22 +50,22 @@ a { color: inherit; text-decoration: none; }
 /* Layout */
 .app { display: flex; width: 100%; height: 100%; overflow: hidden; }
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 12px; padding: 12px 28px 14px; }
+.content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 20px; padding: 12px 28px 14px; }
 .chat-bar { position: relative; padding: 8px 28px 14px; }
 .chat-bar::before { content: ""; position: absolute; inset: auto 0 100%; height: 14px; background: linear-gradient(#f6f8f100, var(--page)); pointer-events: none; }
 .chat-bar .text-input { font-size: 14.5px; }
 .text-input::placeholder { color: var(--gray); opacity: 1; }
 .page-title { font-size: 34px; line-height: 1.1; font-weight: 400; letter-spacing: -.03em; }
 .reading-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.07fr) minmax(0, 0.91fr); gap: 12px; flex-shrink: 0; align-items: stretch; }
-.topics-grid { display: grid; grid-template-columns: minmax(0, 2.9fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
-/* The extra margin matches the space the "Your top topics" heading takes above the row before */
-.bottom-row { display: grid; grid-template-columns: minmax(250px, 1.25fr) minmax(0, 0.78fr) minmax(0, 1.4fr); gap: 12px; align-items: stretch; margin-top: 36px; }
+.topics-panel { flex-shrink: 0; background: #ecefe3; border-radius: 30px; padding: 14px 12px 12px; }
+.topics-grid { display: grid; grid-template-columns: minmax(0, 2.9fr) minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.bottom-row { display: grid; grid-template-columns: minmax(250px, 1.25fr) minmax(0, 0.78fr) minmax(0, 1.4fr); gap: 12px; align-items: stretch; }
 .map-col { display: flex; flex-direction: column; min-width: 0; }
 /* The map grows to match the taller card beside it */
 .map-col > .card, .map-wrap { flex: 1; }
 .map-col .map-inner { flex: 1; min-height: 260px; }
 .map-col .leaflet-container { position: absolute; inset: 0; }
-.section-title { font-size: 20px; line-height: 22px; margin: 4px 0 10px; }
+.section-title { font-size: 20px; line-height: 22px; margin: 2px 0 12px 14px; }
 .card-title { font-size: 17px; line-height: 20px; color: var(--ink); margin-bottom: 12px; }
 
 /* Cards */
@@ -369,7 +369,7 @@ a { color: inherit; text-decoration: none; }
 @keyframes roll { 40% { transform: translateY(-10px) rotate(200deg); } 100% { transform: rotate(360deg); } }
 
 /* Room for the longest title at each width, so switching articles never changes the card height */
-@media (max-width: 1430px) {
+@media (max-width: 1436px) {
   .two .tile-story-in { --lines: 4; }
 }
 
@@ -382,7 +382,7 @@ a { color: inherit; text-decoration: none; }
   .search-wrap { width: 170px; }
 }
 
-@media (max-width: 1190px) {
+@media (max-width: 1200px) {
   .two .tile-story-in { --lines: 5; }
 }
 
@@ -451,7 +451,9 @@ a { color: inherit; text-decoration: none; }
   .two .tile-area { max-width: 190px; }
   .explain { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
   .explain-actions span { margin-left: 0; }
-  .topics-grid { gap: 12px; }
+  .topics-panel { padding: 12px 8px 8px; border-radius: 28px; }
+  .section-title { margin: 2px 0 10px 10px; }
+  .topics-grid { gap: 8px; }
   .small-topic, .mood { padding: 18px 14px 16px; }
   .two .tile-story-in { --lines: 4; }
   /* Beside the topic name, because the source badge needs the full width */
@@ -460,7 +462,7 @@ a { color: inherit; text-decoration: none; }
   .top-bar .text-input, .chat-bar .text-input { font-size: 16px; }
 }
 
-@media (max-width: 370px) {
+@media (max-width: 384px) {
   .two .tile-story-in { --lines: 6; }
 }
 

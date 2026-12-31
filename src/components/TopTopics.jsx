@@ -74,8 +74,8 @@ export default function TopTopics() {
   );
 
   return (
-    <div>
-      <h2 className="section-title">Your top topics</h2>
+    <section className="topics-panel" aria-labelledby="topics-title">
+      <h2 id="topics-title" className="section-title">Your top topics</h2>
       <div className="topics-grid">
         {lessBusiness ? (
           <LeadTopic key="money" topic={money}>
@@ -94,6 +94,6 @@ export default function TopTopics() {
         {lessBusiness ? <SmallTopic key="small-business" topic={business} /> : <SmallTopic key="small-money" topic={money} />}
         <SmallTopic topic={sports} />
       </div>
-    </div>
+    </section>
   );
 }

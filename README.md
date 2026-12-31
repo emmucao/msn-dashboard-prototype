@@ -22,7 +22,7 @@ MSN News reaches millions of users through Microsoft Copilot, but the existing i
 ## Features
 
 ### Personalized Top Topics
-A ranking message ("You're in the top 5% of business readers"), a strip of 20 tiles that shows what 5% means, and a three-story briefing. "Why am I seeing this?" explains the ranking and lets the reader hide it or see less business news. Money and Sports each hold two article tiles. The ranking and story counts are sample data.
+The heading and three topic cards share one tinted panel. A ranking message ("You're in the top 5% of business readers"), a strip of 20 tiles that shows what 5% means, and a three-story briefing. "Why am I seeing this?" explains the ranking and lets the reader hide it or see less business news. Money and Sports each hold two article tiles. The ranking and story counts are sample data.
 
 ### Top Headlines Today
 Real articles from major news outlets, in a card beside the welcome card. Each headline links directly to the source article and displays the publisher name alongside a favicon via the shared `PublisherBadge` component for instant recognition. The **Today** tab shows these headlines together with the Business and Money briefings already titled as today's stories. The **Saved** tab shows the saved collections. **For you** is the main dashboard.
