@@ -527,9 +527,9 @@ a { color: inherit; text-decoration: none; }
 /* Reading activity panel, opened from Your Stats */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .topic-business { --topic: #6f95b3; --topic-soft: #e6eef3; --topic-ink: #365a72; }
-/* Money and Sports take their colors from the Cheer Me Up and Feeling Lucky cards */
+/* Money takes its yellow from the Cheer Me Up card */
 .topic-money { --topic: #f5d692; --topic-soft: #fdf6e3; --topic-ink: #7a5a12; }
-.topic-sports { --topic: #aca4d2; --topic-soft: #eeecf7; --topic-ink: #5a5184; }
+.topic-sports { --topic: #d9a86c; --topic-soft: #f7ecdc; --topic-ink: #7a4d22; }
 .topic-other { --topic: #cfcbc5; --topic-soft: #f1f0ee; --topic-ink: #6b655e; }
 .activity { width: min(760px, calc(100vw - 28px)); }
 .activity .breakdown-head { align-items: center; }
